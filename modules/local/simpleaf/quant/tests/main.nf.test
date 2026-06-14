@@ -45,8 +45,8 @@ nextflow_process {
 
             process {
                 """
-                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
-                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
                 
                 // Input format:
                 // input[0]: tuple val(read_meta), val(chemistry), path(fastq_files)
@@ -92,8 +92,8 @@ nextflow_process {
 
             process {
                 """
-                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
-                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
                 
                 // Input format:
                 // input[0]: tuple val(read_meta), val(chemistry), path(fastq_files)

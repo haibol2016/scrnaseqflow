@@ -42,8 +42,8 @@
                 input[0] =  [
                     [ id:'test_10x', single_end:false ], // meta map
                     [
-                        file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true),
-                        file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                        file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
                     ]
                 ]
                 input[1] = CELLRANGER_MKREF.out.reference_genome

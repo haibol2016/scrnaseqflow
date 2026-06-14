@@ -333,136 +333,6 @@
                 }
             }
         },
-        "kallisto_index_options": {
-            "title": "Kallisto-bustools index preparation options",
-            "type": "object",
-            "fa_icon": "fas fa-dna",
-            "description": "Options for preparing kallisto-bustools genome index for single-cell RNA-seq analysis.",
-            "properties": {
-                "build_kallisto_index": {
-                    "type": "boolean",
-                    "description": "Build kallisto-bustools genome index.",
-                    "fa_icon": "fas fa-hammer",
-                    "help_text": "Set to true to build a kallisto-bustools genome index from FASTA and GTF files for single-cell analysis.",
-                    "default": false
-                },
-                "kallisto_genome_name": {
-                    "type": "string",
-                    "description": "Name prefix for the kallisto-bustools index files.",
-                    "fa_icon": "fas fa-tag",
-                    "help_text": "Specify the name prefix for the kallisto-bustools index files.",
-                    "pattern": "^[a-zA-Z0-9_-]+$",
-                    "default": "kallisto_index"
-                },
-                "kallisto_workflow_type": {
-                    "type": "string",
-                    "description": "Workflow type for index generation.",
-                    "fa_icon": "fas fa-cogs",
-                    "help_text": "Workflow type for index generation (standard for regular RNA-seq, nac for nascent RNA analysis).",
-                    "enum": ["standard", "nac"],
-                    "default": "standard"
-                },
-                "kallisto_include_introns": {
-                    "type": "boolean",
-                    "description": "Include intronic sequences in the index.",
-                    "fa_icon": "fas fa-dna",
-                    "help_text": "Whether to include intronic sequences in the index (only applicable for nac workflow).",
-                    "default": false
-                },
-                "fasta_for_kallisto": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "mimetype": "text/plain",
-                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
-                    "description": "Path to FASTA file for kallisto-bustools index preparation.",
-                    "fa_icon": "far fa-file-code",
-                    "help_text": "Path to the FASTA file containing the reference genome sequence. Required when build_kallisto_index is true."
-                },
-                "gtf_for_kallisto": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "mimetype": "text/plain",
-                    "pattern": "^\\S+\\.gtf$",
-                    "description": "Path to GTF file for kallisto-bustools index preparation.",
-                    "fa_icon": "far fa-file-code",
-                    "help_text": "Path to the GTF file containing gene annotations. Required when build_kallisto_index is true."
-                }
-            }
-        },
-        "kallisto_quant_options": {
-            "title": "Kallisto-bustools quantification options",
-            "type": "object",
-            "fa_icon": "fas fa-dna",
-            "description": "Options for quantifying single-cell RNA-seq data using kallisto-bustools.",
-            "properties": {
-                "run_kallisto_quant": {
-                    "type": "boolean",
-                    "description": "Run kallisto-bustools for single-cell quantification.",
-                    "fa_icon": "fas fa-play",
-                    "help_text": "Set to true to run kallisto-bustools for single-cell RNA-seq quantification as an alternative to CellRanger, STARsolo, or Simpleaf.",
-                    "default": false
-                },
-                "kallisto_index": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "description": "Path to kallisto index file.",
-                    "fa_icon": "fas fa-database",
-                    "help_text": "Path to the kallisto index file (.idx). Required when run_kallisto_quant is true."
-                },
-                "t2g_map": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "mimetype": "text/tab-separated-values",
-                    "pattern": "^\\S+\\.txt$",
-                    "description": "Path to transcript-to-gene mapping file.",
-                    "fa_icon": "far fa-file-code",
-                    "help_text": "Path to the transcript-to-gene mapping file (TSV format). Required when run_kallisto_quant is true."
-                },
-                "kallisto_chemistry": {
-                    "type": "string",
-                    "description": "Library preparation chemistry.",
-                    "fa_icon": "fas fa-flask",
-                    "help_text": "Library preparation chemistry (10xv1, 10xv2, 10xv3, etc.).",
-                    "enum": ["10xv1", "10xv2", "10xv3", "SC3Pv1", "SC3Pv2", "SC3Pv3", "SC3Pv3.1", "SC5Pv1", "SC5Pv2"],
-                    "default": "10xv3"
-                },
-                "kallisto_threads": {
-                    "type": "integer",
-                    "description": "Number of threads for kallisto-bustools quantification.",
-                    "fa_icon": "fas fa-microchip",
-                    "help_text": "Number of threads to use for kallisto-bustools quantification.",
-                    "minimum": 1,
-                    "maximum": 64,
-                    "default": 4
-                },
-                "kallisto_workflow_type": {
-                    "type": "string",
-                    "description": "Workflow type for quantification.",
-                    "fa_icon": "fas fa-cogs",
-                    "help_text": "Workflow type for quantification (standard for regular RNA-seq, nucleus for nuclear RNA-seq).",
-                    "enum": ["standard", "nucleus"],
-                    "default": "standard"
-                },
-                "kallisto_include_introns": {
-                    "type": "boolean",
-                    "description": "Include intronic reads in quantification.",
-                    "fa_icon": "fas fa-dna",
-                    "help_text": "Whether to include intronic reads in quantification (only applicable for nucleus workflow).",
-                    "default": false
-                },
-                "kallisto_velocity_analysis": {
-                    "type": "boolean",
-                    "description": "Enable RNA velocity analysis outputs from kallisto-bustools quantification.",
-                    "fa_icon": "fas fa-tachometer-alt",
-                    "help_text": "Set to true to generate spliced/unspliced/ambiguous count matrices for RNA velocity analysis with scVelo.",
-                    "default": false
-                }
-            }
-        },
         "simpleaf_quant_options": {
             "title": "Simpleaf quantification options",
             "type": "object",
@@ -740,8 +610,8 @@
                     "type": "string",
                     "description": "Quantification tool type for Seurat QC.",
                     "fa_icon": "fas fa-tools",
-                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf, kallisto) for proper matrix reading.",
-                    "enum": ["cellranger", "starsolo", "simpleaf", "kallisto"],
+                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf) for proper matrix reading.",
+                    "enum": ["cellranger", "starsolo", "simpleaf"],
                     "default": "cellranger"
                 }
             }
@@ -763,8 +633,8 @@
                     "type": "string",
                     "description": "Quantification tool type for DoubletFinder.",
                     "fa_icon": "fas fa-tools",
-                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf, kallisto) for proper matrix reading.",
-                    "enum": ["cellranger", "starsolo", "simpleaf", "kallisto"],
+                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf) for proper matrix reading.",
+                    "enum": ["cellranger", "starsolo", "simpleaf"],
                     "default": "cellranger"
                 },
                 "doubletfinder_doublet_rate": {
@@ -1661,12 +1531,6 @@
         },
         {
             "$ref": "#/$defs/simpleaf_index_options"
-        },
-        {
-            "$ref": "#/$defs/kallisto_index_options"
-        },
-        {
-            "$ref": "#/$defs/kallisto_quant_options"
         },
         {
             "$ref": "#/$defs/matrix_conversion_options"

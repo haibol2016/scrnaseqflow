@@ -14,8 +14,6 @@ include { STAR_MKREF             } from '../modules/local/star/mkref/main'
 include { STARSOLO               } from '../modules/local/star/solo/main'
 include { SIMPLEAF_INDEX         } from '../modules/local/simpleaf/index/main'
 include { SIMPLEAF_QUANT         } from '../modules/local/simpleaf/quant/main'
-include { KALLISTO_INDEX         } from '../modules/local/kallisto/index/main'
-include { KALLISTO_QUANT         } from '../modules/local/kallisto/quant/main'
 include { MATRIX_CONVERSION      } from '../modules/local/matrix_conversion/main'
 include { EMPTYDROPS_FILTER      } from '../modules/local/cell_filtering/main'
 include { SOUPX_AMBIENT_REMOVAL  } from '../modules/local/ambient_rna_removal/main'
@@ -76,20 +74,6 @@ workflow SCRNASEQFLOW {
             params.simpleaf_include_introns
         )
         ch_versions = ch_versions.mix(SIMPLEAF_INDEX.out.versions.first())
-    }
-    
-    //
-    // MODULE: Prepare kallisto-bustools genome index (optional)
-    //
-    if (params.build_kallisto_index && params.fasta_for_kallisto && params.gtf_for_kallisto) {
-        KALLISTO_INDEX (
-            params.fasta_for_kallisto,
-            params.gtf_for_kallisto,
-            params.kallisto_genome_name,
-            params.kallisto_workflow_type,
-            params.kallisto_include_introns
-        )
-        ch_versions = ch_versions.mix(KALLISTO_INDEX.out.versions.first())
     }
     
     //
@@ -277,38 +261,6 @@ workflow SCRNASEQFLOW {
     }
     
     //
-    // MODULE: Run kallisto-bustools for gene expression quantification (optional)
-    //
-    if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
-        KALLISTO_QUANT (
-            ch_trimmed_reads,
-            params.kallisto_index,
-            params.t2g_map,
-            params.kallisto_chemistry,
-            params.kallisto_threads,
-            params.kallisto_workflow_type,
-            params.kallisto_include_introns
-        )
-        ch_versions = ch_versions.mix(KALLISTO_QUANT.out.versions.first())
-
-        // MODULE: Run SoupX ambient RNA removal for kallisto-bustools (optional)
-        if (params.run_soupx_correction) {
-            SOUPX_AMBIENT_REMOVAL (
-                KALLISTO_QUANT.out.raw_matrix,
-                KALLISTO_QUANT.out.filtered_matrix,
-                "kallisto",
-                params.soupx_clustering_method,
-                params.soupx_contamination_range,
-                params.soupx_force_accept,
-                params.soupx_manual_contamination,
-                params.soupx_round_to_int,
-                params.soupx_verbose
-            )
-            ch_versions = ch_versions.mix(SOUPX_AMBIENT_REMOVAL.out.versions.first())
-        }
-    }
-    
-    //
     // MODULE: Run Seurat QC (optional)
     //
     if (params.run_seurat_qc) {
@@ -328,11 +280,6 @@ workflow SCRNASEQFLOW {
         // Collect Simpleaf outputs
         if (params.run_simpleaf_quant && params.simpleaf_index && params.t2g_map) {
             ch_all_filtered_matrices = ch_all_filtered_matrices.mix(SIMPLEAF_QUANT.out.filtered_matrix)
-        }
-        
-        // Collect kallisto-bustools outputs
-        if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
-            ch_all_filtered_matrices = ch_all_filtered_matrices.mix(KALLISTO_QUANT.out.filtered_matrix)
         }
         
         // Run combined Seurat QC
@@ -371,11 +318,6 @@ workflow SCRNASEQFLOW {
             ch_all_filtered_matrices_doublet = ch_all_filtered_matrices_doublet.mix(SIMPLEAF_QUANT.out.filtered_matrix)
         }
         
-        // Collect kallisto-bustools outputs
-        if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
-            ch_all_filtered_matrices_doublet = ch_all_filtered_matrices_doublet.mix(KALLISTO_QUANT.out.filtered_matrix)
-        }
-        
         // Run DoubletFinder on each sample
         DOUBLET_FINDER (
             ch_all_filtered_matrices_doublet,
@@ -410,11 +352,6 @@ workflow SCRNASEQFLOW {
         
         // Collect Simpleaf outputs
         if (params.run_simpleaf_quant && params.simpleaf_index && params.t2g_map) {
-            ch_all_seurat_objects = ch_all_seurat_objects.mix(DOUBLET_FINDER.out.seurat_object)
-        }
-        
-        // Collect kallisto-bustools outputs
-        if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
             ch_all_seurat_objects = ch_all_seurat_objects.mix(DOUBLET_FINDER.out.seurat_object)
         }
         
@@ -573,19 +510,6 @@ workflow SCRNASEQFLOW {
             )
             ch_versions = ch_versions.mix(EMPTYDROPS_FILTER.out.versions.first())
         }
-        
-        // Filter kallisto-bustools outputs
-        if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
-            EMPTYDROPS_FILTER (
-                KALLISTO_QUANT.out.counts_filtered,
-                params.emptyDrops_lower_threshold,
-                params.emptyDrops_fdr_threshold,
-                params.emptyDrops_test_ambient,
-                params.emptyDrops_retain_barcodes,
-                params.emptyDrops_output_format
-            )
-            ch_versions = ch_versions.mix(EMPTYDROPS_FILTER.out.versions.first())
-        }
     }
 
     //
@@ -620,18 +544,6 @@ workflow SCRNASEQFLOW {
         if (params.run_simpleaf_quant && params.simpleaf_index && params.t2g_map) {
             MATRIX_CONVERSION (
                 SIMPLEAF_QUANT.out.quant_dir,
-                params.matrix_output_format,
-                params.add_gene_symbols,
-                params.add_cell_metadata,
-                params.sparse_format
-            )
-            ch_versions = ch_versions.mix(MATRIX_CONVERSION.out.versions.first())
-        }
-        
-        // Convert kallisto-bustools outputs
-        if (params.run_kallisto_quant && params.kallisto_index && params.t2g_map) {
-            MATRIX_CONVERSION (
-                KALLISTO_QUANT.out.counts_filtered,
                 params.matrix_output_format,
                 params.add_gene_symbols,
                 params.add_cell_metadata,

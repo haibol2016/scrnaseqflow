@@ -27,7 +27,7 @@ input:
       description: Directory containing filtered quantification output matrices
   - tool_type:
       type: string
-      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+      description: Quantification tool type (cellranger, starsolo, simpleaf)
   - clustering_method:
       type: string
       description: Clustering method for SoupX (louvain, leiden, kmeans, none)

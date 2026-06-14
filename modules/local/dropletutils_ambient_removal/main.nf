@@ -112,24 +112,6 @@ read_quantification_matrices <- function(matrix_dir, tool_type) {
         rownames(counts) <- features
         colnames(counts) <- barcodes
         counts <- as(counts, "dgCMatrix")
-        
-    } else if (tool_type == "kallisto") {
-        # Kallisto-bustools format - Matrix Market
-        matrix_file <- file.path(matrix_dir, "matrix.mtx")
-        barcodes_file <- file.path(matrix_dir, "barcodes.txt")
-        features_file <- file.path(matrix_dir, "genes.txt")
-        
-        if (!file.exists(matrix_file)) {
-            matrix_file <- file.path(matrix_dir, "matrix.mtx.gz")
-        }
-        
-        counts <- readMM(matrix_file)
-        barcodes <- readLines(barcodes_file)
-        features <- readLines(features_file)
-        
-        rownames(counts) <- features
-        colnames(counts) <- barcodes
-        counts <- as(counts, "dgCMatrix")
     }
     
     writeLines(paste("Matrix dimensions:", nrow(counts), "x", ncol(counts)), log_file, append = TRUE)

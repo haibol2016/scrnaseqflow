@@ -24,7 +24,7 @@ input:
       description: Directory containing quantification output matrices
   - tool_type:
       type: string
-      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+      description: Quantification tool type (cellranger, starsolo, simpleaf)
   - method:
       type: string
       description: Method for ambient RNA estimation/removal (default, scaled, pvalue)

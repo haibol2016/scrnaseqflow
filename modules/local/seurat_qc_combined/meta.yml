@@ -20,7 +20,7 @@ input:
       description: Directories containing quantification output matrices from multiple samples
   - tool_type:
       type: string
-      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+      description: Quantification tool type (cellranger, starsolo, simpleaf)
   - mito_pattern:
       type: string
       description: Pattern to identify mitochondrial genes (e.g., ^MT- for human)

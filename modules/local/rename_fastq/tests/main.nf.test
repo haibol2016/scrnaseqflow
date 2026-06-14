@@ -9,8 +9,8 @@ nextflow_process {
         when {
             process {
                 """
-                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
-                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
+                def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                def r2 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
 
                 // Input format: tuple val(meta), path(reads)
                 input[0] = [
@@ -33,7 +33,7 @@ nextflow_process {
         when {
             process {
                 """
-                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
                 input[0] = [
                     [ id:'SRR8599150', single_end:true ],
                     [ r1 ]
@@ -53,7 +53,7 @@ nextflow_process {
         when {
             process {
                 """
-                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
                 input[0] = [
                     [ id:'SRR8599150', single_end:true ],
                     [ r1 ]
@@ -73,8 +73,8 @@ nextflow_process {
             when {
                 process {
                     """
-                    def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
-                    def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
+                    def r1 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                    def r2 = file("${projectDir}/assets/testdata/subset_fastq/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
                     input[0] = [
                         [ id:'SRR8599150', single_end:false ],
                         [ r1, r2 ]

@@ -24,7 +24,7 @@ input:
       description: Directory containing quantification output matrices
   - tool_type:
       type: string
-      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+      description: Quantification tool type (cellranger, starsolo, simpleaf)
   - doublet_rate:
       type: number
       description: Expected doublet rate (0.0-1.0)
