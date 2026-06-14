@@ -1,0 +1,89 @@
+name: Seurat combined QC
+description: Perform combined single-cell RNA-seq quality control using Seurat for multiple samples
+keywords:
+  - single-cell
+  - quality-control
+  - seurat
+  - combined-analysis
+  - multi-sample
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and quality control
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/get_started.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+input:
+  - matrix_dirs:
+      type: directory
+      description: Directories containing quantification output matrices from multiple samples
+  - tool_type:
+      type: string
+      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+  - mito_pattern:
+      type: string
+      description: Pattern to identify mitochondrial genes (e.g., ^MT- for human)
+  - min_features:
+      type: integer
+      description: Minimum number of features (genes) per cell
+  - max_features:
+      type: integer
+      description: Maximum number of features (genes) per cell
+  - min_counts:
+      type: integer
+      description: Minimum number of UMI counts per cell
+  - max_counts:
+      type: integer
+      description: Maximum number of UMI counts per cell
+  - max_mito_percent:
+      type: number
+      description: Maximum percentage of mitochondrial genes per cell
+  - min_mito_percent:
+      type: number
+      description: Minimum percentage of mitochondrial genes per cell
+  - output_format:
+      type: string
+      description: Output format (filtered, seurat, metrics, plots, summary)
+
+output:
+  - qc_dir:
+      type: directory
+      description: Directory containing combined QC results
+      pattern: "combined_seurat_qc/"
+  - qc_metrics:
+      type: file
+      description: CSV file with QC metrics for all cells across samples
+      pattern: "combined_qc_metrics.csv"
+  - qc_summary:
+      type: file
+      description: Text file with combined QC summary statistics
+      pattern: "combined_qc_summary.txt"
+  - qc_plots:
+      type: file
+      description: PDF file with combined QC plots
+      pattern: "combined_qc_plots.pdf"
+  - combined_filtered_matrix:
+      type: directory
+      description: Directory containing combined filtered Matrix Market format files
+      pattern: "combined_filtered_matrix/"
+  - combined_seurat_object:
+      type: file
+      description: RDS file containing combined Seurat object
+      pattern: "combined_seurat_object.rds"
+  - split_filtered_matrices:
+      type: directory
+      description: Directory containing individual sample filtered matrices
+      pattern: "split_filtered_matrices/"
+  - split_seurat_objects:
+      type: directory
+      description: Directory containing individual sample Seurat objects
+      pattern: "split_seurat_objects/"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+
+authors:
+  - "@nf-core"
+  - "@haiboliu"

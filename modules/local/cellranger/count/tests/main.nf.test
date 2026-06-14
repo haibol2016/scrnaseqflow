@@ -1,0 +1,85 @@
+  nextflow_process {
+
+    name "Test Process CELLRANGER_COUNT"
+    script "../main.nf"
+    process "CELLRANGER_COUNT"
+
+    tag "modules"
+    tag "modules_nfcore"
+    tag "cellranger"
+    tag "cellranger/count"
+    tag "cellranger/mkref"
+    tag "cellranger/mkgtf"
+
+    setup {
+        config "./nextflow.config"
+
+        run("CELLRANGER_MKGTF") {
+            script "../../mkgtf/main.nf"
+            process {
+                """
+                input[0] = file("${projectDir}/assets/reference/gencode.vM19.annotation.chr19.gtf", checkIfExists: true)
+                """
+            }
+        }
+        run("CELLRANGER_MKREF") {
+            script "../../mkref/main.nf"
+            process {
+                """
+                input[0] = file("${projectDir}/assets/reference/GRCm38.p6.genome.chr19.fa", checkIfExists: true)
+                input[1] = CELLRANGER_MKGTF.out.filtered_gtf
+                input[2] = "GRCm38.chr19"
+                """
+            }
+        }
+    }
+
+    test("10x example file") {
+
+        when {
+            process {
+                """
+                input[0] =  [
+                    [ id:'test_10x', single_end:false ], // meta map
+                    [
+                        file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true),
+                        file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                    ]
+                ]
+                input[1] = CELLRANGER_MKREF.out.reference_genome
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match() 
+        }
+
+    }
+
+    test("10x example file - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] =  [
+                    [ id:'test_10x', single_end:false, strandedness:'auto'  ], // meta map
+                    [
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/10xgenomics/cellranger/5k_cmvpos_tcells/fastqs/gex_1/subsampled_5k_human_antiCMV_T_TBNK_connect_GEX_1_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/10xgenomics/cellranger/5k_cmvpos_tcells/fastqs/gex_1/subsampled_5k_human_antiCMV_T_TBNK_connect_GEX_1_S1_L001_R2_001.fastq.gz', checkIfExists: true)
+                    ]
+                ]
+                input[1] = CELLRANGER_MKREF.out.reference_genome
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match() 
+        }
+
+    }
+
+}

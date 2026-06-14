@@ -1,0 +1,65 @@
+name: cellranger_mkref
+description: Prepare genome index using CellRanger mkref command from FASTA and GTF files
+keywords:
+  - cellranger
+  - genome index
+  - reference preparation
+  - mkref
+  - single cell
+tools:
+  - cellranger:
+      description: |
+        Cell Ranger is a set of analysis pipelines that process Chromium single cell 
+        feature barcoding output to align reads, generate feature-barcode matrices, 
+        and perform clustering and gene expression analysis.
+      homepage: https://www.10xgenomics.com/support/software/cell-ranger
+      documentation: https://www.10xgenomics.com/support/software/cell-ranger
+      licence: ["Commercial"]
+      identifier: biotools:cellranger
+
+input:
+  - fasta_file:
+      type: file
+      description: |
+        Input FASTA file containing the reference genome sequence
+      pattern: "*.fa"
+      ontologies: []
+  - gtf_file:
+      type: file
+      description: |
+        Input GTF file containing gene annotations (preferably filtered)
+      pattern: "*.gtf"
+      ontologies: []
+  - genome_name:
+      type: string
+      description: |
+        Name for the reference genome (e.g., GRCh38, GRCm38)
+      pattern: "^[a-zA-Z0-9_-]+$"
+      ontologies: []
+  - ref_version:
+      type: string
+      description: |
+        Version identifier for the reference genome
+      pattern: "^[a-zA-Z0-9._-]+$"
+      ontologies: []
+
+output:
+  reference_genome:
+    - "*":
+        type: directory
+        description: Directory containing the prepared reference genome index
+        pattern: "*"
+        ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

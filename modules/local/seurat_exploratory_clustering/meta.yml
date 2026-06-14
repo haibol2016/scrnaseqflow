@@ -1,0 +1,78 @@
+name: Seurat clustering
+description: Perform clustering analysis using Seurat with multiple clustering methods and resolution sweep
+keywords:
+  - single-cell
+  - clustering
+  - seurat
+  - resolution-sweep
+  - leiden
+  - louvain
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and clustering
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/pbmc3k_tutorial.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+  - cluster:
+      description: R package for cluster analysis
+      homepage: https://cran.r-project.org/package=cluster
+      documentation: https://cran.r-project.org/web/packages/cluster/cluster.pdf
+      tool_dev_url: https://github.com/cran/cluster
+      licence: ["GPL-2"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) from integration analysis
+  - clustering_method:
+      type: string
+      description: Clustering method to use (leiden, louvain, slm, kmeans, hierarchical)
+  - reduction_name:
+      type: string
+      description: Name of the dimensional reduction to use for clustering
+  - npcs:
+      type: integer
+      description: Number of principal components to use
+  - resolution_min:
+      type: number
+      description: Minimum resolution for clustering
+  - resolution_max:
+      type: number
+      description: Maximum resolution for clustering
+  - resolution_step:
+      type: number
+      description: Step size for resolution sweep
+  - algorithm:
+      type: string
+      description: Clustering algorithm (for graph-based methods)
+  - output_format:
+      type: string
+      description: Output format (clustered, plots, metrics, summary)
+output:
+  - clustered_object:
+      type: file
+      description: Clustered Seurat object (.rds file)
+      pattern: "clustered_seurat_object.rds"
+  - clustering_plots:
+      type: file
+      description: Clustering visualization plots
+      pattern: "clustering_plots.pdf"
+  - clustering_summary:
+      type: file
+      description: Clustering summary report
+      pattern: "clustering_summary.txt"
+  - clustering_metrics:
+      type: file
+      description: Clustering metrics and cluster assignments
+      pattern: "clustering_metrics.csv"
+  - silhouette_scores:
+      type: file
+      description: Silhouette scores for different resolutions
+      pattern: "silhouette_scores.csv"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"

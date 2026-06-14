@@ -1,0 +1,9 @@
+name: seurat_to_loom
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base =4.2
+  - bioconductor-seurat =5.0.1
+  - r-seuratdisk
+

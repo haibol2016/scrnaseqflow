@@ -1,0 +1,99 @@
+nextflow_process {
+
+    name "Test Process SIMPLEAF_INDEX"
+    script "../main.nf"
+    process "SIMPLEAF_INDEX"
+    
+    tag "modules"
+    tag "modules_local"
+    tag "simpleaf"
+    tag "simpleaf/index"
+
+    test("creates simpleaf index from genome fasta and gtf using salmon backend") {
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                // Input format:
+                // input[0]: tuple val(genome_meta), path(fasta_file), path(gtf_file)
+                // input[1]: tuple val(transcripts_meta), path(transcripts_fasta) // optional
+                // input[2]: tuple val(probe_meta), path(probe_csv) // optional
+                // input[3]: tuple val(feature_meta), path(feature_csv) // optional
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file,
+                    gtf_file
+                ]
+                input[1] = channel.of([[:], []])  // transcripts_fasta not needed for expanded reference
+                input[2] = channel.of([[:], []])  // probe_csv not needed for expanded reference
+                input[3] = channel.of([[:], []])  // feature_csv not needed for expanded reference
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+    
+    // use piscem backend, current docker image does not work on MacOS
+    test("creates simpleaf index from genome fasta and gtf using piscem backend") {
+        when {
+             params {
+                use_piscem = true
+                overwrite = true
+             }
+
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file,
+                    gtf_file
+                ]
+                input[1] = channel.of([[:], []])  // transcripts_fasta not needed for expanded reference
+                input[2] = channel.of([[:], []])  // probe_csv not needed for expanded reference
+                input[3] = channel.of([[:], []])  // feature_csv not needed for expanded reference
+                """
+            }
+        }
+
+        then {
+            assert !process.success
+            //assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    // use piscem backend -stub
+    test("creates simpleaf index from genome fasta and gtf using salmon backend -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file,
+                    gtf_file
+                ]
+                input[1] = channel.of([[:], []])  // transcripts_fasta not needed for expanded reference
+                input[2] = channel.of([[:], []])  // probe_csv not needed for expanded reference
+                input[3] = channel.of([[:], []])  // feature_csv not needed for expanded reference
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+}

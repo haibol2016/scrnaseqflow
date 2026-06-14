@@ -1,0 +1,77 @@
+name: Seurat differential expression
+description: Perform differential gene expression analysis between conditions for each cluster using Seurat
+keywords:
+  - single-cell
+  - differential-expression
+  - seurat
+  - conditions
+  - clusters
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and differential expression
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/find_variable_genes.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) from clustering analysis
+  - cluster_column:
+      type: string
+      description: Name of the cluster column in metadata
+  - condition_column:
+      type: string
+      description: Name of the condition column in metadata
+  - test_use:
+      type: string
+      description: Statistical test to use for differential expression
+  - min_pct:
+      type: number
+      description: Minimum percentage of cells expressing the gene
+  - logfc_threshold:
+      type: number
+      description: Minimum log fold change threshold
+  - only_pos:
+      type: boolean
+      description: Only return positive differentially expressed genes
+  - min_cells_group:
+      type: integer
+      description: Minimum number of cells per group
+  - max_cells_per_ident:
+      type: integer
+      description: Maximum number of cells per identity
+  - random_seed:
+      type: integer
+      description: Random seed for reproducibility
+  - output_format:
+      type: string
+      description: Output format (de_results, plots, summary)
+output:
+  - de_results:
+      type: file
+      description: All differential expression results CSV file
+      pattern: "differential_expression_results.csv"
+  - de_genes_excel:
+      type: file
+      description: Excel workbook with DE genes organized by cluster
+      pattern: "de_genes_by_cluster.xlsx"
+  - de_plots:
+      type: file
+      description: Differential expression visualization plots
+      pattern: "de_plots.pdf"
+  - de_summary:
+      type: file
+      description: Differential expression summary report
+      pattern: "de_summary.txt"
+  - top_de_genes:
+      type: file
+      description: Top differentially expressed genes per cluster CSV file
+      pattern: "top_de_genes_per_cluster.csv"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"

@@ -1,0 +1,79 @@
+nextflow_process {
+
+    name "Test Process SEURAT_TO_LOOM"
+    script "../main.nf"
+    process "SEURAT_TO_LOOM"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "loom"
+    tag "conversion"
+
+    test("converts Seurat object to loom format") {
+        when {
+            process {
+                """
+                // Input format: path(seurat_object), val subset_group
+                // The seurat_object should be a .rds file containing a Seurat object
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds                // path seurat_object
+                input[1] = Channel.empty()                             // val subset_group (no subsetting)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("converts Seurat object to loom format - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = seurat_object_rds                // path seurat_object
+                input[1] = Channel.empty()                             // val subset_group (no subsetting)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("converts Seurat object with subset_group specified") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds                // path seurat_object
+                input[1] = "condition1"                     // val subset_group (subset to specific group)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

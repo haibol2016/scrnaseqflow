@@ -1,0 +1,47 @@
+name: cellranger_mkgtf
+description: Process GTF files using CellRanger mkgtf command to filter gene annotations
+keywords:
+  - cellranger
+  - gtf
+  - gene annotation
+  - filtering
+  - single cell
+tools:
+  - cellranger:
+      description: |
+        Cell Ranger is a set of analysis pipelines that process Chromium single cell 
+        feature barcoding output to align reads, generate feature-barcode matrices, 
+        and perform clustering and gene expression analysis.
+      homepage: https://www.10xgenomics.com/support/software/cell-ranger
+      documentation: https://www.10xgenomics.com/support/software/cell-ranger
+      licence: ["Commercial"]
+      identifier: biotools:cellranger
+
+input:
+  - gtf:
+      type: file
+      description: |
+        Input GTF (Gene Transfer Format) file containing gene annotations
+      pattern: "*.gtf"
+      ontologies: []
+
+output:
+  filtered_gtf:
+    - "*.filtered.gtf":
+        type: file
+        description: Filtered GTF file containing only specified gene biotypes
+        pattern: "*.filtered.gtf"
+        ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

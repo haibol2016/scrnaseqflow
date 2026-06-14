@@ -1,0 +1,12 @@
+name: scran_findmarkers
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - r-base =4.2
+  - bioconductor-scran =1.30.0
+  - bioconductor-singlecellexperiment =1.20.0
+  - r-seurat =5.0.1
+  - r-ggplot2 =3.3.6
+  - r-openxlsx =4.2.5
+

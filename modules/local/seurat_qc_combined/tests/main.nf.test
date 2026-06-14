@@ -1,0 +1,115 @@
+nextflow_process {
+
+    name "Test Process SEURAT_QC_COMBINED"
+    script "../main.nf"
+    process "SEURAT_QC_COMBINED"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "qc"
+    tag "seurat_qc_combined"
+
+    test("performs combined Seurat QC on multiple samples") {
+        when {
+            process {
+                """
+                // matrix_tuples is a list of tuples: [[meta1, matrix_dir1], [meta2, matrix_dir2], ...]
+                // Each matrix_dir should contain a .rds file with a Seurat object
+                // For testing, we use test data directories that contain Seurat objects
+                def matrix_dir1 = file(params.modules_testdata_base_path + 'seurat/matrix_dir1', checkIfExists: false)
+                def matrix_dir2 = file(params.modules_testdata_base_path + 'seurat/matrix_dir2', checkIfExists: false)
+                
+                // Input format: val matrix_tuples - List of tuples: [[meta1, matrix_dir1], [meta2, matrix_dir2], ...]
+                // Create test tuples with meta information and matrix directories
+                // Note: In practice, these directories should contain .rds files with Seurat objects
+                if (matrix_dir1.exists() && matrix_dir2.exists()) {
+                    input[0] = [
+                        [ [id: 'sample1'], matrix_dir1 ],
+                        [ [id: 'sample2'], matrix_dir2 ]
+                    ]
+                } else {
+                    // Fallback: use a single test directory if available
+                    def test_matrix_dir = file(params.modules_testdata_base_path + 'seurat/test_matrix', checkIfExists: false)
+                    if (test_matrix_dir.exists()) {
+                        input[0] = [
+                            [ [id: 'sample1'], test_matrix_dir ],
+                            [ [id: 'sample2'], test_matrix_dir ]
+                        ]
+                    } else {
+                        // Minimal test case - requires actual Seurat .rds files for real testing
+                        def fallback_dir = file(params.modules_testdata_base_path + 'seurat', checkIfExists: false)
+                        input[0] = [
+                            [ [id: 'test_sample'], fallback_dir ]
+                        ]
+                    }
+                }
+                
+                input[1] = "^MT-"           // mito_pattern
+                input[2] = 200              // min_features
+                input[3] = 1000             // min_counts
+                input[4] = 10.0              // max_mito_percent
+                input[5] = false            // remove_mito_genes (boolean)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs combined Seurat QC on multiple samples - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def test_matrix_dir = file(params.modules_testdata_base_path + 'seurat/test_matrix', checkIfExists: false)
+                
+                input[0] = [
+                    [ [id: 'sample1'], test_matrix_dir ],
+                    [ [id: 'sample2'], test_matrix_dir ]
+                ]
+                
+                input[1] = "^MT-"           // mito_pattern
+                input[2] = 200              // min_features
+                input[3] = 1000             // min_counts
+                input[4] = 10.0              // max_mito_percent
+                input[5] = false            // remove_mito_genes (boolean)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs combined Seurat QC with remove_mito_genes enabled") {
+        when {
+            process {
+                """
+                def test_matrix_dir = file(params.modules_testdata_base_path + 'seurat/test_matrix', checkIfExists: false)
+                
+                input[0] = [
+                    [ [id: 'sample1'], test_matrix_dir ]
+                ]
+                
+                input[1] = "^MT-"           // mito_pattern
+                input[2] = 200              // min_features
+                input[3] = 1000             // min_counts
+                input[4] = 10.0              // max_mito_percent
+                input[5] = true             // remove_mito_genes (boolean) - enabled
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

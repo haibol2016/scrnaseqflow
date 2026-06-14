@@ -1,0 +1,129 @@
+nextflow_process {
+
+    name "Test Process KALLISTO_INDEX"
+    script "../main.nf"
+    process "KALLISTO_INDEX"
+    
+    tag "modules"
+    tag "modules_local"
+    tag "kallisto"
+    tag "kallisto/index"
+
+    test("creates kallisto index for standard workflow") {
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                // Input format:
+                // input[0]: tuple val(genome_meta), path(fasta_file)
+                // input[1]: tuple val(gtf_meta), path(gtf_file)
+                // input[2]: val workflow_type
+                // input[3]: path custom_fasta_file // optional, only for custom workflow
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                input[2] = 'standard'
+                input[3] = []  // custom_fasta_file is not needed for standard workflow
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+  
+    test("creates kallisto index for standard workflow -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                input[2] = 'standard'
+                input[3] = []  // custom_fasta_file is not needed for standard workflow
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("creates kallisto index for nac workflow") {
+
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                input[2] = 'nac'
+                input[3] = []  // custom_fasta_file is not needed for nac workflow
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+  
+
+    test("creates kallisto index for nac workflow -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                input[2] = 'nac'
+                input[3] = []  // custom_fasta_file is not needed for nac workflow
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+}
+

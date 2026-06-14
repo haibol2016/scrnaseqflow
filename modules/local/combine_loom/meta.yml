@@ -1,0 +1,65 @@
+name: combine_loom
+description: Combine multiple loom files into a single loom file using loompy
+keywords:
+  - loom
+  - loompy
+  - single cell
+  - velocity
+  - combine
+  - merge
+tools:
+  - loompy:
+      description: |
+        loompy is a Python library for working with loom files, which are efficient
+        file formats for storing large single-cell RNA-seq datasets. This module uses
+        loompy to combine multiple loom files into a single file.
+      homepage: http://loompy.org/
+      documentation: http://loompy.org/tutorial/
+      licence: ["BSD-2-Clause"]
+      identifier: biotools:loompy
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'combined', type:'merged' ]
+    - loom_files:
+        type: file
+        description: |
+          Input loom files to combine (can be multiple files)
+        pattern: "*.loom"
+        ontologies: []
+  - output_filename:
+      type: string
+      description: |
+        Name of the output combined loom file
+      pattern: ".*\\.loom$"
+      ontologies: []
+
+output:
+  combined_loom:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'combined', type:'merged' ]
+      - "*.loom":
+          type: file
+          description: Combined loom file containing all input data
+          pattern: "*.loom"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"
+

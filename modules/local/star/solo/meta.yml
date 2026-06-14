@@ -1,0 +1,258 @@
+name: starsolo
+description: Quantify single-cell RNA-seq data using STARsolo with RNA velocity analysis support
+keywords:
+  - starsolo
+  - star
+  - single cell
+  - quantification
+  - alignment
+  - 10x genomics
+  - rna velocity
+  - velocyto
+tools:
+  - star:
+      description: |
+        STAR (Spliced Transcripts Alignment to a Reference) is a universal RNA-seq aligner 
+        with STARsolo mode for single-cell RNA-seq quantification. STARsolo provides 
+        fast and accurate alignment and quantification for single-cell data, including
+        RNA velocity analysis capabilities.
+      homepage: https://github.com/alexdobin/STAR
+      documentation: https://github.com/alexdobin/STAR/blob/master/docs/STARsolo.md
+      licence: ["GPL-3.0-only"]
+      identifier: biotools:star
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - fastq_files:
+        type: file
+        description: |
+          List of FASTQ files (R1 and R2 for paired-end, R1 only for single-end)
+          Files should be renamed to CellRanger format
+        pattern: "*_S1_L001_R*_001.fastq.gz"
+        ontologies: []
+  - star_index:
+      type: file
+      description: |
+        Path to STAR genome index directory
+      pattern: "*"
+      ontologies: []
+  - chemistry_version:
+      type: string
+      description: |
+        Chemistry version for barcode/UMI positioning (SC3Pv3, SC3Pv3.1, SC3Pv2, SC5Pv2, SC5Pv1)
+      pattern: "^SC[35]Pv[123](\\.1)?$"
+      ontologies: []
+  - solo_type:
+      type: string
+      description: |
+        STARsolo type (CB_UMI_Simple, CB_UMI_Complex, CB_samTagOut, etc.)
+      pattern: "^CB_UMI_(Simple|Complex)$|^CB_samTagOut$"
+      ontologies: []
+  - solo_cb_start:
+      type: integer
+      description: |
+        Start position of cell barcode in read
+      minimum: 1
+      maximum: 50
+      ontologies: []
+  - solo_cb_len:
+      type: integer
+      description: |
+        Length of cell barcode
+      minimum: 8
+      maximum: 20
+      ontologies: []
+  - solo_umi_start:
+      type: integer
+      description: |
+        Start position of UMI in read
+      minimum: 1
+      maximum: 50
+      ontologies: []
+  - solo_umi_len:
+      type: integer
+      description: |
+        Length of UMI
+      minimum: 8
+      maximum: 20
+      ontologies: []
+  - solo_cb_whitelist:
+      type: string
+      description: |
+        Path to cell barcode whitelist file (optional)
+      pattern: ".*"
+      ontologies: []
+  - solo_features:
+      type: string
+      description: |
+        Features to quantify (Gene, GeneFull, SJ, etc.)
+      pattern: "^(Gene|GeneFull|SJ)$"
+      ontologies: []
+  - solo_multimappers:
+      type: string
+      description: |
+        How to handle multimapping reads (Unique, EM, All)
+      pattern: "^(Unique|EM|All)$"
+      ontologies: []
+  - solo_cell_filter:
+      type: string
+      description: |
+        Cell filtering method (None, EmptyDrops_CR, etc.)
+      pattern: "^(None|EmptyDrops_CR)$"
+      ontologies: []
+  - solo_velocyto:
+      type: boolean
+      description: |
+        Enable Velocyto features for RNA velocity analysis
+      ontologies: []
+
+output:
+  filtered_matrix:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Filtered gene expression matrix directory
+          pattern: "*/Solo.out/Gene/filtered"
+          ontologies: []
+  raw_matrix:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Raw gene expression matrix directory
+          pattern: "*/Solo.out/Gene/raw"
+          ontologies: []
+  summary_csv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.csv":
+          type: file
+          description: Summary statistics CSV file
+          pattern: "*/Solo.out/Gene/Summary.csv"
+          ontologies: []
+  filtered_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Filtered cell barcodes file
+          pattern: "*/Solo.out/Gene/filtered/barcodes.tsv"
+          ontologies: []
+  raw_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Raw cell barcodes file
+          pattern: "*/Solo.out/Gene/raw/barcodes.tsv"
+          ontologies: []
+  bam_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.bam":
+          type: file
+          description: Sorted BAM file with aligned reads
+          pattern: "*/Aligned.sortedByCoord.out.bam"
+          ontologies: []
+  bam_index:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.bai":
+          type: file
+          description: BAM index file
+          pattern: "*/Aligned.sortedByCoord.out.bam.bai"
+          ontologies: []
+  velocyto_raw:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Raw Velocyto matrices (spliced/unspliced/ambiguous)
+          pattern: "*/Solo.out/Velocyto/raw"
+          ontologies: []
+  velocyto_filtered:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Filtered Velocyto matrices (spliced/unspliced/ambiguous)
+          pattern: "*/Solo.out/Velocyto/filtered"
+          ontologies: []
+  velocyto_summary:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.csv":
+          type: file
+          description: Velocyto summary statistics CSV file
+          pattern: "*/Solo.out/Velocyto/Summary.csv"
+          ontologies: []
+  log_final:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.out":
+          type: file
+          description: Final log file
+          pattern: "*/Log.final.out"
+          ontologies: []
+  log_out:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.out":
+          type: file
+          description: Main log file
+          pattern: "*/Log.out"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

@@ -1,0 +1,52 @@
+nextflow_process {
+
+    name "Test Process TRIM_R1"
+    script "../main.nf"
+    process "TRIM_R1"
+    
+    tag "modules"
+    tag "modules_local"
+    tag "trim_R1"
+
+    test("trims R1 FASTQ file to 28 bp") {
+
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+
+                // Input format: tuple val(meta), path(R1_file)
+                input[0] = [
+                    [ id:'SRR8599150' ],
+                    r1
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("trims R1 FASTQ file to 28 bp -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                input[0] = [
+                    [ id:'SRR8599150' ],
+                    r1
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+}

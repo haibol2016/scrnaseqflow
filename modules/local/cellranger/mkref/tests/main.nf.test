@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process CELLRANGER_MKREF"
+    script "../main.nf"
+    process "CELLRANGER_MKREF"
+    
+    tag "modules"
+    tag "modules_local"
+    tag "cellranger"
+    tag "cellranger/mkref"
+
+    test("creates CellRanger reference genome") {
+
+        when {
+
+            process {
+                """
+                // Use test reference files from assets
+                def fasta_file = file("${projectDir}/assets/reference/GRCm38.p6.genome.chr19.fa")
+                def gtf_file   = file("${projectDir}/assets/reference/gencode.vM19.annotation.chr19.gtf")
+                
+                input[0] = fasta_file
+                input[1] = gtf_file
+                input[2] = 'GRCm38.chr19'
+                """
+            }
+        }
+
+        then {    
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match() 
+        }
+    }
+    test("creates CellRanger reference genome -stub") { 
+        options "-stub"
+        when {
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/reference/GRCm38.p6.genome.chr19.fa")
+                def gtf_file   = file("${projectDir}/assets/reference/gencode.vM19.annotation.chr19.gtf")
+                
+                input[0] = fasta_file
+                input[1] = gtf_file
+                input[2] = 'GRCm38.chr19'
+            }
+        }
+    }
+}

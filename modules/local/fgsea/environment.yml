@@ -1,0 +1,11 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - r-base =4.2
+  - bioconductor-fgsea =1.28.0
+  - r-msigdbr =7.5.1
+  - r-ggplot2 =3.3.6
+  - r-dplyr =1.0.10
+  - r-readr =2.1.4
+  - r-data.table =1.14.6

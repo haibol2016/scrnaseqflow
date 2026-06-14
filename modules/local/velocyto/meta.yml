@@ -1,0 +1,74 @@
+name: velocyto
+description: Generate loom files for RNA velocity analysis using velocyto
+keywords:
+  - velocyto
+  - rna velocity
+  - scvelo
+  - single cell
+  - loom
+tools:
+  - velocyto:
+      description: |
+        Velocyto is a library for the analysis of RNA velocity in single cells.
+        It processes BAM files to extract spliced and unspliced transcript counts
+        for RNA velocity analysis with scVelo.
+      homepage: https://velocyto.org/
+      documentation: https://velocyto.org/velocyto.py/tutorial/index.html
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:velocyto
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - bam_file:
+        type: file
+        description: |
+          Sorted BAM file from CellRanger count
+        pattern: "*.bam"
+        ontologies: []
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - barcodes_file:
+        type: file
+        description: |
+          Cell barcodes file from CellRanger count
+        pattern: "*.tsv"
+        ontologies: []
+  - gtf_file:
+      type: file
+      description: |
+        GTF file with gene annotations (preferably CellRanger-processed)
+      pattern: "*.gtf"
+      ontologies: []
+
+output:
+  loom_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.loom":
+          type: file
+          description: Loom file with spliced/unspliced counts for RNA velocity analysis
+          pattern: "*.loom"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

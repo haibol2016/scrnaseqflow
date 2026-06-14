@@ -1,0 +1,67 @@
+nextflow_process {
+
+    name "Test Process STAR_MKREF"
+    script "../main.nf"
+    process "STAR_MKREF"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_local"
+    tag "star"
+    tag "star/mkref"
+
+    test("creates STAR reference index") {
+
+        when {
+            process {
+                """
+                // Use test reference files from assets
+                def fasta_file = file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true)
+                def gtf_file = file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.gtf', checkIfExists: true)
+                
+                // Input format: tuple val(genome_meta), path(fasta_file)
+                //                tuple val(gtf_meta), path(gtf_file)
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("creates STAR reference index -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def fasta_file = file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true)
+                def gtf_file = file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.gtf', checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                input[1] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+}

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/nf-core/scrnaseqflow/master/nextflow_schema.json",
-    "title": "nf-core/scrnaseqflow pipeline parameters",
+    "$id": "https://raw.githubusercontent.com/scrnaseqflow/master/nextflow_schema.json",
+    "title": "scrnaseqflow pipeline parameters",
     "description": "A versatile Nextflow pipeline for single cell RNA-seq data analysis",
     "type": "object",
     "$defs": {
@@ -79,6 +79,1430 @@
                     "fa_icon": "fas fa-ban",
                     "hidden": true,
                     "default": "s3://ngi-igenomes/igenomes/"
+                }
+            }
+        },
+        "simpleaf_index_options": {
+            "title": "Simpleaf index preparation options",
+            "type": "object",
+            "fa_icon": "fas fa-leaf",
+            "description": "Options for preparing Simpleaf genome index for single-cell RNA-seq analysis.",
+            "properties": {
+                "build_simpleaf_index": {
+                    "type": "boolean",
+                    "description": "Build Simpleaf genome index.",
+                    "fa_icon": "fas fa-hammer",
+                    "help_text": "Set to true to build a Simpleaf genome index from FASTA and GTF files for single-cell analysis.",
+                    "default": false
+                },
+                "simpleaf_genome_name": {
+                    "type": "string",
+                    "description": "Name for the Simpleaf genome index directory.",
+                    "fa_icon": "fas fa-tag",
+                    "help_text": "Specify the name for the Simpleaf genome index directory.",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "default": "simpleaf_index"
+                },
+                "simpleaf_sjdb_overhang": {
+                    "type": "integer",
+                    "description": "Length of genomic sequence around annotated junctions.",
+                    "fa_icon": "fas fa-link",
+                    "help_text": "Length of the genomic sequence around annotated junctions for splice junction database. Should be ReadLength - 1 (e.g., 99 for 100bp reads).",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "default": 99
+                },
+                "simpleaf_genome_sa_index_nbases": {
+                    "type": "integer",
+                    "description": "Number of bases for suffix array index.",
+                    "fa_icon": "fas fa-database",
+                    "help_text": "Number of bases in the genome to be used for suffix array index. For human genome use 14, for mouse use 12.",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 14
+                },
+                "fasta_for_simpleaf": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
+                    "description": "Path to FASTA file for Simpleaf index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the FASTA file containing the reference genome sequence. Required when build_simpleaf_index is true."
+                },
+                "gtf_for_simpleaf": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to GTF file for Simpleaf index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF file containing gene annotations. Should be CellRanger-processed if available. Required when build_simpleaf_index is true."
+                },
+                "simpleaf_decoy_paths": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
+                    "description": "Path to decoy sequences FASTA file.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to decoy sequences FASTA file (e.g., whole genome) for Salmon-like indexing. Optional but recommended for improved accuracy."
+                },
+                "simpleaf_include_introns": {
+                    "type": "boolean",
+                    "description": "Include intronic sequences in Simpleaf index and quantification.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Set to true to include intronic sequences in the Simpleaf index and quantification for nascent RNA analysis.",
+                    "default": false
+                },
+                "simpleaf_velocity_analysis": {
+                    "type": "boolean",
+                    "description": "Enable RNA velocity analysis outputs from Simpleaf quantification.",
+                    "fa_icon": "fas fa-tachometer-alt",
+                    "help_text": "Set to true to generate spliced/unspliced/ambiguous count matrices for RNA velocity analysis with scVelo.",
+                    "default": false
+                }
+            }
+        },
+        "star_index_options": {
+            "title": "STAR index preparation options",
+            "type": "object",
+            "fa_icon": "fas fa-star",
+            "description": "Options for preparing STAR genome index for STARsolo-based analysis.",
+            "properties": {
+                "build_star_index": {
+                    "type": "boolean",
+                    "description": "Build STAR genome index for STARsolo analysis.",
+                    "fa_icon": "fas fa-hammer",
+                    "help_text": "Set to true to build a STAR genome index from FASTA and GTF files for STARsolo-based single-cell analysis.",
+                    "default": false
+                },
+                "star_genome_name": {
+                    "type": "string",
+                    "description": "Name for the STAR genome index directory.",
+                    "fa_icon": "fas fa-tag",
+                    "help_text": "Specify the name for the STAR genome index directory.",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "default": "star_index"
+                },
+                "sjdb_overhang": {
+                    "type": "integer",
+                    "description": "Length of genomic sequence around annotated junctions.",
+                    "fa_icon": "fas fa-link",
+                    "help_text": "Length of the genomic sequence around annotated junctions for splice junction database. Should be ReadLength - 1 (e.g., 99 for 100bp reads).",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "default": 99
+                },
+                "genome_sa_index_nbases": {
+                    "type": "integer",
+                    "description": "Number of bases for suffix array index.",
+                    "fa_icon": "fas fa-database",
+                    "help_text": "Number of bases in the genome to be used for suffix array index. For human genome use 14, for mouse use 12.",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 14
+                },
+                "fasta_for_star": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
+                    "description": "Path to FASTA file for STAR index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the FASTA file containing the reference genome sequence. Required when build_star_index is true."
+                },
+                "gtf_for_star": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to GTF file for STAR index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF file containing gene annotations. Should be CellRanger-processed if available. Required when build_star_index is true."
+                }
+            }
+        },
+        "quantification_options": {
+            "title": "Quantification options",
+            "type": "object",
+            "fa_icon": "fas fa-chart-bar",
+            "description": "Options for gene expression quantification using CellRanger count.",
+            "properties": {
+                "run_quantification": {
+                    "type": "boolean",
+                    "description": "Run CellRanger count for gene expression quantification.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run CellRanger count for gene expression quantification.",
+                    "default": true
+                },
+                "transcriptome": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "description": "Path to CellRanger reference transcriptome directory.",
+                    "fa_icon": "fas fa-folder",
+                    "help_text": "Path to the CellRanger reference transcriptome directory. Can be a pre-built reference or one created using cellranger mkref."
+                },
+                "expected_cells": {
+                    "type": "integer",
+                    "description": "Expected number of cells in the sample.",
+                    "fa_icon": "fas fa-microscope",
+                    "help_text": "Expected number of cells for CellRanger count. If not specified, CellRanger will estimate this automatically.",
+                    "minimum": 1,
+                    "maximum": 100000
+                },
+                "force_cells": {
+                    "type": "integer",
+                    "description": "Force CellRanger to use a specific number of cells.",
+                    "fa_icon": "fas fa-hand-rock",
+                    "help_text": "Force CellRanger to use a specific number of cells instead of estimating. Use with caution.",
+                    "minimum": 1,
+                    "maximum": 100000
+                },
+                "include_introns": {
+                    "type": "boolean",
+                    "description": "Include intronic reads in quantification.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Include intronic reads in gene expression quantification. Useful for nuclear RNA-seq.",
+                    "default": false
+                },
+                "run_velocyto": {
+                    "type": "boolean",
+                    "description": "Run velocyto for RNA velocity analysis.",
+                    "fa_icon": "fas fa-tachometer-alt",
+                    "help_text": "Set to true to run velocyto on CellRanger BAM files to generate loom files for RNA velocity analysis with scVelo.",
+                    "default": false
+                },
+                "gtf_for_velocyto": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to GTF file for velocyto analysis.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF file for velocyto analysis. If not provided, uses the GTF from the CellRanger transcriptome."
+                },
+                "run_scvelo": {
+                    "type": "boolean",
+                    "description": "Run scVelo for improved RNA velocity analysis.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Set to true to run scVelo for improved RNA velocity analysis using velocyto loom files.",
+                    "default": false
+                },
+                "min_shared_counts": {
+                    "type": "integer",
+                    "description": "Minimum number of shared counts for gene filtering.",
+                    "fa_icon": "fas fa-filter",
+                    "help_text": "Minimum number of shared counts required for gene filtering in scVelo preprocessing.",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 20
+                },
+                "n_top_genes": {
+                    "type": "integer",
+                    "description": "Number of top genes to keep after filtering.",
+                    "fa_icon": "fas fa-sort-amount-down",
+                    "help_text": "Number of top highly variable genes to keep after filtering in scVelo preprocessing.",
+                    "minimum": 100,
+                    "maximum": 10000,
+                    "default": 2000
+                },
+                "n_pcs": {
+                    "type": "integer",
+                    "description": "Number of principal components for moment computation.",
+                    "fa_icon": "fas fa-cube",
+                    "help_text": "Number of principal components to use for moment computation in scVelo.",
+                    "minimum": 10,
+                    "maximum": 100,
+                    "default": 30
+                },
+                "n_neighbors": {
+                    "type": "integer",
+                    "description": "Number of neighbors for moment computation.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Number of neighbors to use for moment computation in scVelo.",
+                    "minimum": 10,
+                    "maximum": 100,
+                    "default": 30
+                }
+            }
+        },
+        "kallisto_index_options": {
+            "title": "Kallisto-bustools index preparation options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "Options for preparing kallisto-bustools genome index for single-cell RNA-seq analysis.",
+            "properties": {
+                "build_kallisto_index": {
+                    "type": "boolean",
+                    "description": "Build kallisto-bustools genome index.",
+                    "fa_icon": "fas fa-hammer",
+                    "help_text": "Set to true to build a kallisto-bustools genome index from FASTA and GTF files for single-cell analysis.",
+                    "default": false
+                },
+                "kallisto_genome_name": {
+                    "type": "string",
+                    "description": "Name prefix for the kallisto-bustools index files.",
+                    "fa_icon": "fas fa-tag",
+                    "help_text": "Specify the name prefix for the kallisto-bustools index files.",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "default": "kallisto_index"
+                },
+                "kallisto_workflow_type": {
+                    "type": "string",
+                    "description": "Workflow type for index generation.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "Workflow type for index generation (standard for regular RNA-seq, nac for nascent RNA analysis).",
+                    "enum": ["standard", "nac"],
+                    "default": "standard"
+                },
+                "kallisto_include_introns": {
+                    "type": "boolean",
+                    "description": "Include intronic sequences in the index.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Whether to include intronic sequences in the index (only applicable for nac workflow).",
+                    "default": false
+                },
+                "fasta_for_kallisto": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
+                    "description": "Path to FASTA file for kallisto-bustools index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the FASTA file containing the reference genome sequence. Required when build_kallisto_index is true."
+                },
+                "gtf_for_kallisto": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to GTF file for kallisto-bustools index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF file containing gene annotations. Required when build_kallisto_index is true."
+                }
+            }
+        },
+        "kallisto_quant_options": {
+            "title": "Kallisto-bustools quantification options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "Options for quantifying single-cell RNA-seq data using kallisto-bustools.",
+            "properties": {
+                "run_kallisto_quant": {
+                    "type": "boolean",
+                    "description": "Run kallisto-bustools for single-cell quantification.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run kallisto-bustools for single-cell RNA-seq quantification as an alternative to CellRanger, STARsolo, or Simpleaf.",
+                    "default": false
+                },
+                "kallisto_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to kallisto index file.",
+                    "fa_icon": "fas fa-database",
+                    "help_text": "Path to the kallisto index file (.idx). Required when run_kallisto_quant is true."
+                },
+                "t2g_map": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/tab-separated-values",
+                    "pattern": "^\\S+\\.txt$",
+                    "description": "Path to transcript-to-gene mapping file.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the transcript-to-gene mapping file (TSV format). Required when run_kallisto_quant is true."
+                },
+                "kallisto_chemistry": {
+                    "type": "string",
+                    "description": "Library preparation chemistry.",
+                    "fa_icon": "fas fa-flask",
+                    "help_text": "Library preparation chemistry (10xv1, 10xv2, 10xv3, etc.).",
+                    "enum": ["10xv1", "10xv2", "10xv3", "SC3Pv1", "SC3Pv2", "SC3Pv3", "SC3Pv3.1", "SC5Pv1", "SC5Pv2"],
+                    "default": "10xv3"
+                },
+                "kallisto_threads": {
+                    "type": "integer",
+                    "description": "Number of threads for kallisto-bustools quantification.",
+                    "fa_icon": "fas fa-microchip",
+                    "help_text": "Number of threads to use for kallisto-bustools quantification.",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "default": 4
+                },
+                "kallisto_workflow_type": {
+                    "type": "string",
+                    "description": "Workflow type for quantification.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "Workflow type for quantification (standard for regular RNA-seq, nucleus for nuclear RNA-seq).",
+                    "enum": ["standard", "nucleus"],
+                    "default": "standard"
+                },
+                "kallisto_include_introns": {
+                    "type": "boolean",
+                    "description": "Include intronic reads in quantification.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Whether to include intronic reads in quantification (only applicable for nucleus workflow).",
+                    "default": false
+                },
+                "kallisto_velocity_analysis": {
+                    "type": "boolean",
+                    "description": "Enable RNA velocity analysis outputs from kallisto-bustools quantification.",
+                    "fa_icon": "fas fa-tachometer-alt",
+                    "help_text": "Set to true to generate spliced/unspliced/ambiguous count matrices for RNA velocity analysis with scVelo.",
+                    "default": false
+                }
+            }
+        },
+        "simpleaf_quant_options": {
+            "title": "Simpleaf quantification options",
+            "type": "object",
+            "fa_icon": "fas fa-leaf",
+            "description": "Options for quantifying single-cell RNA-seq data using Simpleaf.",
+            "properties": {
+                "run_simpleaf_quant": {
+                    "type": "boolean",
+                    "description": "Run Simpleaf for single-cell quantification.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run Simpleaf for single-cell RNA-seq quantification as an alternative to CellRanger or STARsolo.",
+                    "default": false
+                },
+                "simpleaf_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to Simpleaf genome index directory.",
+                    "fa_icon": "fas fa-database",
+                    "help_text": "Path to the Simpleaf genome index directory. Required when run_simpleaf_quant is true."
+                },
+                "t2g_map": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/tab-separated-values",
+                    "pattern": "^\\S+\\.tsv$",
+                    "description": "Path to transcript-to-gene mapping file.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the transcript-to-gene mapping file (TSV format). Required when run_simpleaf_quant is true."
+                },
+                "simpleaf_chemistry": {
+                    "type": "string",
+                    "description": "Library preparation chemistry.",
+                    "fa_icon": "fas fa-flask",
+                    "help_text": "Library preparation chemistry (10xv1, 10xv2, 10xv3, etc.).",
+                    "enum": ["10xv1", "10xv2", "10xv3", "SC3Pv1", "SC3Pv2", "SC3Pv3", "SC3Pv3.1", "SC5Pv1", "SC5Pv2"],
+                    "default": "10xv3"
+                },
+                "simpleaf_resolution": {
+                    "type": "string",
+                    "description": "UMI resolution strategy.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "UMI resolution strategy for quantification (cr-like, cr-like-em, alevin, alevin-em).",
+                    "enum": ["cr-like", "cr-like-em", "alevin", "alevin-em"],
+                    "default": "cr-like"
+                },
+                "simpleaf_threads": {
+                    "type": "integer",
+                    "description": "Number of threads for Simpleaf quantification.",
+                    "fa_icon": "fas fa-microchip",
+                    "help_text": "Number of threads to use for Simpleaf quantification.",
+                    "minimum": 1,
+                    "maximum": 64,
+                    "default": 4
+                }
+            }
+        },
+        "matrix_conversion_options": {
+            "title": "Matrix conversion options",
+            "type": "object",
+            "fa_icon": "fas fa-exchange-alt",
+            "description": "Options for converting quantification outputs to scanpy-compatible formats.",
+            "properties": {
+                "run_matrix_conversion": {
+                    "type": "boolean",
+                    "description": "Convert quantification outputs to scanpy-compatible formats.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to convert Matrix Market format outputs to h5ad and other formats compatible with scanpy.",
+                    "default": false
+                },
+                "matrix_output_format": {
+                    "type": "string",
+                    "description": "Output formats to generate.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (h5ad, csv, tsv, loom).",
+                    "pattern": "^(h5ad|csv|tsv|loom)(,(h5ad|csv|tsv|loom))*$",
+                    "default": "h5ad"
+                },
+                "add_gene_symbols": {
+                    "type": "boolean",
+                    "description": "Add gene symbols to the AnnData object.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Set to true to add gene symbols as metadata in the AnnData object.",
+                    "default": true
+                },
+                "add_cell_metadata": {
+                    "type": "boolean",
+                    "description": "Add basic cell metadata.",
+                    "fa_icon": "fas fa-table",
+                    "help_text": "Set to true to add basic cell metadata (n_genes_by_counts, total_counts, pct_counts_mt).",
+                    "default": true
+                },
+                "sparse_format": {
+                    "type": "boolean",
+                    "description": "Use sparse matrix format for memory efficiency.",
+                    "fa_icon": "fas fa-memory",
+                    "help_text": "Set to true to use sparse matrix format for memory efficiency with large datasets.",
+                    "default": true
+                }
+            }
+        },
+        "emptyDrops_options": {
+            "title": "EmptyDrops cell filtering options",
+            "type": "object",
+            "fa_icon": "fas fa-filter",
+            "description": "Options for filtering cells using emptyDrops from DropletUtils package.",
+            "properties": {
+                "run_emptyDrops_filter": {
+                    "type": "boolean",
+                    "description": "Run emptyDrops cell filtering.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run emptyDrops filtering to identify real cells vs empty droplets in single-cell RNA-seq data.",
+                    "default": false
+                },
+                "emptyDrops_lower_threshold": {
+                    "type": "integer",
+                    "description": "Minimum total UMI count for a droplet to be tested.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Minimum total UMI count for a droplet to be tested by emptyDrops. Droplets below this threshold are considered empty.",
+                    "minimum": 1,
+                    "maximum": 10000,
+                    "default": 100
+                },
+                "emptyDrops_fdr_threshold": {
+                    "type": "number",
+                    "description": "False discovery rate threshold for cell identification.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "FDR threshold for identifying cells. Droplets with FDR below this threshold are considered to contain cells.",
+                    "minimum": 0.001,
+                    "maximum": 0.1,
+                    "default": 0.01
+                },
+                "emptyDrops_test_ambient": {
+                    "type": "boolean",
+                    "description": "Test barcodes that are likely to be ambient RNA.",
+                    "fa_icon": "fas fa-vial",
+                    "help_text": "Whether to test barcodes that are likely to be ambient RNA contamination.",
+                    "default": false
+                },
+                "emptyDrops_retain_barcodes": {
+                    "type": "string",
+                    "description": "Comma-separated list of barcode indices to retain regardless of significance.",
+                    "fa_icon": "fas fa-lock",
+                    "help_text": "Comma-separated list of barcode indices to retain regardless of emptyDrops significance testing.",
+                    "default": ""
+                },
+                "emptyDrops_output_format": {
+                    "type": "string",
+                    "description": "Output format for emptyDrops results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Output format for emptyDrops results (filtered, results, plots, summary, log).",
+                    "enum": ["filtered", "results", "plots", "summary", "log", "all"],
+                    "default": "all"
+                }
+            }
+        },
+        "soupx_options": {
+            "title": "SoupX ambient RNA removal options",
+            "type": "object",
+            "fa_icon": "fas fa-shield-alt",
+            "description": "Options for removing ambient RNA contamination using SoupX package.",
+            "properties": {
+                "run_soupx_correction": {
+                    "type": "boolean",
+                    "description": "Run SoupX ambient RNA removal.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run SoupX correction to remove ambient RNA contamination from CellRanger quantification outputs.",
+                    "default": false
+                },
+                "soupx_clustering_method": {
+                    "type": "string",
+                    "description": "Clustering method for SoupX.",
+                    "fa_icon": "fas fa-project-diagram",
+                    "help_text": "Clustering method used by SoupX for contamination estimation (louvain, leiden, kmeans, none).",
+                    "enum": ["louvain", "leiden", "kmeans", "none"],
+                    "default": "louvain"
+                },
+                "soupx_contamination_range": {
+                    "type": "string",
+                    "description": "Expected contamination range for autoEstCont.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Expected contamination range in format 'min,max' (e.g., '0.01,0.95') for SoupX autoEstCont function. For high contamination samples (>0.8), consider increasing the max value to 0.95 or using manual_contamination parameter.",
+                    "pattern": "^\\d+\\.\\d+,\\d+\\.\\d+$",
+                    "default": "0.01,0.95"
+                },
+                "soupx_force_accept": {
+                    "type": "boolean",
+                    "description": "Force accept contamination estimates even if they seem high.",
+                    "fa_icon": "fas fa-exclamation-triangle",
+                    "help_text": "Force accept contamination estimates even if they seem unusually high (>0.5).",
+                    "default": false
+                },
+                "soupx_manual_contamination": {
+                    "type": "number",
+                    "description": "Manually specify contamination fraction (0-1).",
+                    "fa_icon": "fas fa-hand-pointer",
+                    "help_text": "Manually specify the contamination fraction (0-1) instead of auto-estimation. Use this when auto-estimation fails due to very high contamination rates (>0.8). If specified, this value will be used for all cells. Leave empty or null to use auto-estimation.",
+                    "default": null,
+                    "minimum": 0,
+                    "maximum": 1
+                },
+                "soupx_round_to_int": {
+                    "type": "boolean",
+                    "description": "Round adjusted counts to integers.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Whether to round the SoupX-adjusted counts to integers.",
+                    "default": true
+                },
+                "soupx_verbose": {
+                    "type": "boolean",
+                    "description": "Enable verbose output.",
+                    "fa_icon": "fas fa-volume-up",
+                    "help_text": "Enable verbose output during SoupX processing.",
+                    "default": true
+                }
+            }
+        },
+        "seurat_qc_options": {
+            "title": "Seurat QC options",
+            "type": "object",
+            "fa_icon": "fas fa-chart-bar",
+            "description": "Options for performing basic single-cell RNA-seq quality control using Seurat.",
+            "properties": {
+                "run_seurat_qc": {
+                    "type": "boolean",
+                    "description": "Run Seurat quality control.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run Seurat QC to calculate mitochondrial rate, UMI counts, total counts, and unique RNA counts per cell.",
+                    "default": false
+                },
+                "seurat_mito_pattern": {
+                    "type": "string",
+                    "description": "Pattern to identify mitochondrial genes.",
+                    "fa_icon": "fas fa-dna",
+                    "help_text": "Regular expression pattern to identify mitochondrial genes (e.g., ^MT- for human, ^mt- for mouse).",
+                    "default": "^MT-"
+                },
+                "seurat_min_features": {
+                    "type": "integer",
+                    "description": "Minimum number of features (genes) per cell.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Minimum number of detected genes per cell for filtering.",
+                    "minimum": 1,
+                    "maximum": 10000,
+                    "default": 200
+                },
+                "seurat_min_counts": {
+                    "type": "integer",
+                    "description": "Minimum number of UMI counts per cell.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Minimum number of UMI counts per cell for filtering.",
+                    "minimum": 100,
+                    "maximum": 100000,
+                    "default": 1000
+                },
+                "seurat_max_mito_percent": {
+                    "type": "number",
+                    "description": "Maximum percentage of mitochondrial genes per cell.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "Maximum percentage of mitochondrial gene expression per cell for filtering.",
+                    "minimum": 1.0,
+                    "maximum": 50.0,
+                    "default": 5.0
+                },
+                "seurat_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat QC results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (filtered, seurat, metrics, plots, summary).",
+                    "pattern": "^(filtered|seurat|metrics|plots|summary)(,(filtered|seurat|metrics|plots|summary))*$",
+                    "default": "filtered,seurat,metrics,plots,summary"
+                },
+                "seurat_tool_type": {
+                    "type": "string",
+                    "description": "Quantification tool type for Seurat QC.",
+                    "fa_icon": "fas fa-tools",
+                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf, kallisto) for proper matrix reading.",
+                    "enum": ["cellranger", "starsolo", "simpleaf", "kallisto"],
+                    "default": "cellranger"
+                }
+            }
+        },
+        "doubletfinder_options": {
+            "title": "DoubletFinder options",
+            "type": "object",
+            "fa_icon": "fas fa-filter",
+            "description": "Options for detecting and removing doublets using DoubletFinder.",
+            "properties": {
+                "run_doubletfinder": {
+                    "type": "boolean",
+                    "description": "Run DoubletFinder doublet detection.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run DoubletFinder to detect and remove doublets from single-cell RNA-seq data.",
+                    "default": false
+                },
+                "doubletfinder_tool_type": {
+                    "type": "string",
+                    "description": "Quantification tool type for DoubletFinder.",
+                    "fa_icon": "fas fa-tools",
+                    "help_text": "Specify the quantification tool type (cellranger, starsolo, simpleaf, kallisto) for proper matrix reading.",
+                    "enum": ["cellranger", "starsolo", "simpleaf", "kallisto"],
+                    "default": "cellranger"
+                },
+                "doubletfinder_doublet_rate": {
+                    "type": "number",
+                    "description": "Expected doublet rate.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "Expected doublet rate (0.0-1.0). Typical values: 0.075 for 10x Genomics, 0.05-0.1 for other platforms.",
+                    "minimum": 0.0,
+                    "maximum": 1.0,
+                    "default": 0.075
+                },
+                "doubletfinder_pN": {
+                    "type": "number",
+                    "description": "Proportion of artificial doublets to generate.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Proportion of artificial doublets to generate during DoubletFinder process.",
+                    "minimum": 0.0,
+                    "maximum": 1.0,
+                    "default": 0.25
+                },
+                "doubletfinder_pK": {
+                    "type": "number",
+                    "description": "Neighborhood size for doublet detection.",
+                    "fa_icon": "fas fa-search",
+                    "help_text": "Neighborhood size for doublet detection. Set to 0 for automatic detection.",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "default": 0
+                },
+                "doubletfinder_nExp": {
+                    "type": "integer",
+                    "description": "Expected number of doublets.",
+                    "fa_icon": "fas fa-hashtag",
+                    "help_text": "Expected number of doublets. Set to 0 for automatic calculation based on doublet rate.",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "default": 0
+                },
+                "doubletfinder_PCs": {
+                    "type": "string",
+                    "description": "Principal components to use for doublet detection.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Principal components to use for doublet detection (e.g., '1:10' for PCs 1-10).",
+                    "default": "1:10"
+                },
+                "doubletfinder_sct": {
+                    "type": "boolean",
+                    "description": "Use SCTransform normalization.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "Use SCTransform normalization instead of standard Seurat normalization.",
+                    "default": false
+                },
+                "doubletfinder_output_format": {
+                    "type": "string",
+                    "description": "Output format for DoubletFinder results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (filtered, seurat, metrics, plots, summary).",
+                    "pattern": "^(filtered|seurat|metrics|plots|summary)(,(filtered|seurat|metrics|plots|summary))*$",
+                    "default": "filtered,seurat,metrics,plots,summary"
+                }
+            }
+        },
+        "seurat_integration_options": {
+            "title": "Seurat integration options",
+            "type": "object",
+            "fa_icon": "fas fa-layer-group",
+            "description": "Options for integrating multiple single-cell RNA-seq samples using Seurat.",
+            "properties": {
+                "run_seurat_integration": {
+                    "type": "boolean",
+                    "description": "Run Seurat integration for multiple samples.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run Seurat integration to combine multiple single-cell RNA-seq samples.",
+                    "default": false
+                },
+                "seurat_integration_method": {
+                    "type": "string",
+                    "description": "Integration method to use.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "Integration method for combining multiple samples (fpca, cca, rpca, harmony).",
+                    "enum": ["fpca", "cca", "rpca", "harmony"],
+                    "default": "fpca"
+                },
+                "seurat_integration_normalization": {
+                    "type": "string",
+                    "description": "Normalization method for integration.",
+                    "fa_icon": "fas fa-balance-scale",
+                    "help_text": "Normalization method to use before integration (log, sct).",
+                    "enum": ["log", "sct"],
+                    "default": "log"
+                },
+                "seurat_integration_nfeatures": {
+                    "type": "integer",
+                    "description": "Number of features to use for integration.",
+                    "fa_icon": "fas fa-hashtag",
+                    "help_text": "Number of highly variable features to use for integration.",
+                    "minimum": 100,
+                    "maximum": 5000,
+                    "default": 2000
+                },
+                "seurat_integration_npcs": {
+                    "type": "integer",
+                    "description": "Number of principal components to use.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Number of principal components to use for integration.",
+                    "minimum": 10,
+                    "maximum": 100,
+                    "default": 30
+                },
+                "seurat_integration_reduction_name": {
+                    "type": "string",
+                    "description": "Name for the integrated reduction.",
+                    "fa_icon": "fas fa-tag",
+                    "help_text": "Name for the integrated dimensional reduction (e.g., integrated, harmony).",
+                    "default": "integrated"
+                },
+                "seurat_integration_skip_scaling": {
+                    "type": "boolean",
+                    "description": "Use high-performance scaling mode.",
+                    "fa_icon": "fas fa-tachometer-alt",
+                    "help_text": "Set to true for high-performance scaling with smaller block sizes (Seurat 5 performance optimization). Scaling is always performed but with different efficiency modes.",
+                    "default": false
+                },
+                "seurat_integration_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat integration results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (integrated, plots, metrics, summary).",
+                    "pattern": "^(integrated|plots|metrics|summary)(,(integrated|plots|metrics|summary))*$",
+                    "default": "integrated,plots,metrics,summary"
+                }
+            }
+        },
+        "seurat_clustering_options": {
+            "title": "Seurat clustering options",
+            "type": "object",
+            "fa_icon": "fas fa-project-diagram",
+            "description": "Options for clustering analysis using Seurat with multiple methods and resolution sweep.",
+            "properties": {
+                "run_seurat_clustering": {
+                    "type": "boolean",
+                    "description": "Run Seurat clustering analysis.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run Seurat clustering with resolution sweep on integrated data.",
+                    "default": false
+                },
+                "seurat_clustering_method": {
+                    "type": "string",
+                    "description": "Clustering method to use.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "Clustering method for cell type identification (leiden, louvain, slm, kmeans, hierarchical).",
+                    "enum": ["leiden", "louvain", "slm", "kmeans", "hierarchical"],
+                    "default": "leiden"
+                },
+                "seurat_clustering_reduction_name": {
+                    "type": "string",
+                    "description": "Name of the dimensional reduction to use.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Name of the dimensional reduction for clustering (e.g., integrated, pca).",
+                    "default": "integrated"
+                },
+                "seurat_clustering_npcs": {
+                    "type": "integer",
+                    "description": "Number of principal components to use.",
+                    "fa_icon": "fas fa-hashtag",
+                    "help_text": "Number of principal components to use for clustering.",
+                    "minimum": 10,
+                    "maximum": 100,
+                    "default": 30
+                },
+                "seurat_clustering_resolution_min": {
+                    "type": "number",
+                    "description": "Minimum resolution for clustering.",
+                    "fa_icon": "fas fa-sliders-h",
+                    "help_text": "Minimum resolution value for clustering sweep.",
+                    "minimum": 0.1,
+                    "maximum": 1.0,
+                    "default": 0.1
+                },
+                "seurat_clustering_resolution_max": {
+                    "type": "number",
+                    "description": "Maximum resolution for clustering.",
+                    "fa_icon": "fas fa-sliders-h",
+                    "help_text": "Maximum resolution value for clustering sweep.",
+                    "minimum": 1.0,
+                    "maximum": 5.0,
+                    "default": 2.0
+                },
+                "seurat_clustering_resolution_step": {
+                    "type": "number",
+                    "description": "Step size for resolution sweep.",
+                    "fa_icon": "fas fa-step-forward",
+                    "help_text": "Step size for resolution sweep (e.g., 0.1 for 0.1, 0.2, 0.3, etc.).",
+                    "minimum": 0.05,
+                    "maximum": 0.5,
+                    "default": 0.1
+                },
+                "seurat_clustering_algorithm": {
+                    "type": "string",
+                    "description": "Clustering algorithm for graph-based methods.",
+                    "fa_icon": "fas fa-sitemap",
+                    "help_text": "Algorithm parameter for graph-based clustering methods.",
+                    "default": "4"
+                },
+                "seurat_clustering_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat clustering results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (clustered, plots, metrics, summary).",
+                    "pattern": "^(clustered|plots|metrics|summary)(,(clustered|plots|metrics|summary))*$",
+                    "default": "clustered,plots,metrics,summary"
+                }
+            }
+        },
+        "seurat_clustering_final_options": {
+            "title": "Seurat final clustering options",
+            "type": "object",
+            "fa_icon": "fas fa-check-circle",
+            "description": "Options for final clustering using the best resolution from clustering analysis.",
+            "properties": {
+                "run_seurat_clustering_final": {
+                    "type": "boolean",
+                    "description": "Run final Seurat clustering with best resolution.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run final clustering using the best resolution from clustering analysis.",
+                    "default": false
+                },
+                "seurat_clustering_final_output_format": {
+                    "type": "string",
+                    "description": "Output format for final Seurat clustering results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (final_clustered, plots, summary).",
+                    "pattern": "^(final_clustered|plots|summary)(,(final_clustered|plots|summary))*$",
+                    "default": "final_clustered,plots,summary"
+                }
+            }
+        },
+        "seurat_markers_options": {
+            "title": "Seurat cluster markers options",
+            "type": "object",
+            "fa_icon": "fas fa-search",
+            "description": "Options for identifying cluster markers using Seurat with wild type samples only.",
+            "properties": {
+                "run_seurat_markers": {
+                    "type": "boolean",
+                    "description": "Run Seurat cluster marker identification.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run cluster marker identification using wild type samples only.",
+                    "default": false
+                },
+                "seurat_markers_cluster_column": {
+                    "type": "string",
+                    "description": "Name of the cluster column in metadata.",
+                    "fa_icon": "fas fa-columns",
+                    "help_text": "Name of the column containing cluster assignments (e.g., final_clusters).",
+                    "default": "final_clusters"
+                },
+                "seurat_markers_sample_column": {
+                    "type": "string",
+                    "description": "Name of the sample column in metadata.",
+                    "fa_icon": "fas fa-tags",
+                    "help_text": "Name of the column containing sample information (e.g., sample).",
+                    "default": "sample"
+                },
+                "seurat_markers_wildtype_samples": {
+                    "type": "string",
+                    "description": "Comma-separated list of wild type sample names.",
+                    "fa_icon": "fas fa-list",
+                    "help_text": "Comma-separated list of wild type sample names to use for marker identification (e.g., WT1,WT2,WT3).",
+                    "default": "WT1,WT2,WT3"
+                },
+                "seurat_markers_test_use": {
+                    "type": "string",
+                    "description": "Statistical test to use for marker identification.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Statistical test for differential expression (wilcox, t, negbinom, poisson, MAST).",
+                    "enum": ["wilcox", "t", "negbinom", "poisson", "MAST"],
+                    "default": "wilcox"
+                },
+                "seurat_markers_min_pct": {
+                    "type": "number",
+                    "description": "Minimum percentage of cells expressing the gene.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "Minimum percentage of cells expressing the gene in either group.",
+                    "minimum": 0.0,
+                    "maximum": 1.0,
+                    "default": 0.25
+                },
+                "seurat_markers_logfc_threshold": {
+                    "type": "number",
+                    "description": "Minimum log fold change threshold.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Minimum log fold change threshold for marker identification.",
+                    "minimum": 0.0,
+                    "maximum": 2.0,
+                    "default": 0.25
+                },
+                "seurat_markers_only_pos": {
+                    "type": "boolean",
+                    "description": "Only return positive markers.",
+                    "fa_icon": "fas fa-plus",
+                    "help_text": "Set to true to only return positive markers (upregulated in cluster).",
+                    "default": true
+                },
+                "seurat_markers_min_cells_group": {
+                    "type": "integer",
+                    "description": "Minimum number of cells per group.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Minimum number of cells per group for marker identification.",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 3
+                },
+                "seurat_markers_max_cells_per_ident": {
+                    "type": "integer",
+                    "description": "Maximum number of cells per identity.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Maximum number of cells per identity for marker identification.",
+                    "minimum": 100,
+                    "maximum": 2000,
+                    "default": 500
+                },
+                "seurat_markers_random_seed": {
+                    "type": "integer",
+                    "description": "Random seed for reproducibility.",
+                    "fa_icon": "fas fa-dice",
+                    "help_text": "Random seed for reproducible marker identification.",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 42
+                },
+                "seurat_markers_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat markers results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (markers, plots, summary).",
+                    "pattern": "^(markers|plots|summary)(,(markers|plots|summary))*$",
+                    "default": "markers,plots,summary"
+                }
+            }
+        },
+        "seurat_differential_expression_options": {
+            "title": "Seurat differential expression options",
+            "type": "object",
+            "fa_icon": "fas fa-chart-line",
+            "description": "Options for performing differential gene expression analysis between conditions for each cluster using Seurat.",
+            "properties": {
+                "run_seurat_differential_expression": {
+                    "type": "boolean",
+                    "description": "Run Seurat differential expression analysis.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run differential expression analysis between conditions for each cluster.",
+                    "default": false
+                },
+                "seurat_de_cluster_column": {
+                    "type": "string",
+                    "description": "Name of the cluster column in metadata.",
+                    "fa_icon": "fas fa-columns",
+                    "help_text": "Name of the column containing cluster assignments (e.g., final_clusters).",
+                    "default": "final_clusters"
+                },
+                "seurat_de_condition_column": {
+                    "type": "string",
+                    "description": "Name of the condition column in metadata.",
+                    "fa_icon": "fas fa-tags",
+                    "help_text": "Name of the column containing condition information (e.g., condition, treatment).",
+                    "default": "condition"
+                },
+                "seurat_de_test_use": {
+                    "type": "string",
+                    "description": "Statistical test to use for differential expression.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Statistical test for differential expression (wilcox, t, negbinom, poisson, MAST).",
+                    "enum": ["wilcox", "t", "negbinom", "poisson", "MAST"],
+                    "default": "wilcox"
+                },
+                "seurat_de_min_pct": {
+                    "type": "number",
+                    "description": "Minimum percentage of cells expressing the gene.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "Minimum percentage of cells expressing the gene in either group.",
+                    "minimum": 0.0,
+                    "maximum": 1.0,
+                    "default": 0.25
+                },
+                "seurat_de_logfc_threshold": {
+                    "type": "number",
+                    "description": "Minimum log fold change threshold.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Minimum log fold change threshold for differential expression.",
+                    "minimum": 0.0,
+                    "maximum": 2.0,
+                    "default": 0.25
+                },
+                "seurat_de_only_pos": {
+                    "type": "boolean",
+                    "description": "Only return positive differentially expressed genes.",
+                    "fa_icon": "fas fa-plus",
+                    "help_text": "Set to true to only return positive differentially expressed genes (upregulated).",
+                    "default": false
+                },
+                "seurat_de_min_cells_group": {
+                    "type": "integer",
+                    "description": "Minimum number of cells per group.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Minimum number of cells per group for differential expression analysis.",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 3
+                },
+                "seurat_de_max_cells_per_ident": {
+                    "type": "integer",
+                    "description": "Maximum number of cells per identity.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Maximum number of cells per identity for differential expression analysis.",
+                    "minimum": 100,
+                    "maximum": 2000,
+                    "default": 500
+                },
+                "seurat_de_random_seed": {
+                    "type": "integer",
+                    "description": "Random seed for reproducibility.",
+                    "fa_icon": "fas fa-dice",
+                    "help_text": "Random seed for reproducible differential expression analysis.",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 42
+                },
+                "seurat_de_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat differential expression results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (de_results, plots, summary).",
+                    "pattern": "^(de_results|plots|summary)(,(de_results|plots|summary))*$",
+                    "default": "de_results,plots,summary"
+                }
+            }
+        },
+        "seurat_pseudobulk_de_options": {
+            "title": "Seurat pseudobulk differential expression options",
+            "type": "object",
+            "fa_icon": "fas fa-layer-group",
+            "description": "Options for performing edgeR-based pseudobulk differential expression analysis between conditions for each cluster using Seurat.",
+            "properties": {
+                "run_seurat_pseudobulk_de": {
+                    "type": "boolean",
+                    "description": "Run Seurat pseudobulk differential expression analysis.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run pseudobulk differential expression analysis between conditions for each cluster.",
+                    "default": false
+                },
+                "seurat_pseudobulk_de_cluster_column": {
+                    "type": "string",
+                    "description": "Name of the cluster column in metadata.",
+                    "fa_icon": "fas fa-columns",
+                    "help_text": "Name of the column containing cluster assignments (e.g., final_clusters).",
+                    "default": "final_clusters"
+                },
+                "seurat_pseudobulk_de_condition_column": {
+                    "type": "string",
+                    "description": "Name of the condition column in metadata.",
+                    "fa_icon": "fas fa-tags",
+                    "help_text": "Name of the column containing condition information (e.g., condition, treatment).",
+                    "default": "condition"
+                },
+                "seurat_pseudobulk_de_min_cells_per_cluster": {
+                    "type": "integer",
+                    "description": "Minimum number of cells per cluster for analysis.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Minimum number of cells per cluster required for pseudobulk analysis.",
+                    "minimum": 10,
+                    "maximum": 1000,
+                    "default": 10
+                },
+                "seurat_pseudobulk_de_min_cells_per_condition": {
+                    "type": "integer",
+                    "description": "Minimum number of cells per condition within each cluster.",
+                    "fa_icon": "fas fa-users",
+                    "help_text": "Minimum number of cells per condition within each cluster for pseudobulk analysis.",
+                    "minimum": 5,
+                    "maximum": 500,
+                    "default": 5
+                },
+                "seurat_pseudobulk_de_test_use": {
+                    "type": "string",
+                    "description": "Statistical test to use for differential expression.",
+                    "fa_icon": "fas fa-calculator",
+                    "help_text": "Statistical test for differential expression (qlf, lrt).",
+                    "enum": ["qlf", "lrt"],
+                    "default": "qlf"
+                },
+                "seurat_pseudobulk_de_logfc_threshold": {
+                    "type": "number",
+                    "description": "Minimum log fold change threshold.",
+                    "fa_icon": "fas fa-chart-line",
+                    "help_text": "Minimum log fold change threshold for differential expression.",
+                    "minimum": 0.0,
+                    "maximum": 2.0,
+                    "default": 0.25
+                },
+                "seurat_pseudobulk_de_pval_threshold": {
+                    "type": "number",
+                    "description": "P-value threshold for significance.",
+                    "fa_icon": "fas fa-percentage",
+                    "help_text": "P-value threshold for significance in differential expression.",
+                    "minimum": 0.001,
+                    "maximum": 0.1,
+                    "default": 0.05
+                },
+                "seurat_pseudobulk_de_random_seed": {
+                    "type": "integer",
+                    "description": "Random seed for reproducibility.",
+                    "fa_icon": "fas fa-dice",
+                    "help_text": "Random seed for reproducible pseudobulk differential expression analysis.",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 42
+                },
+                "seurat_pseudobulk_de_output_format": {
+                    "type": "string",
+                    "description": "Output format for Seurat pseudobulk DE results.",
+                    "fa_icon": "fas fa-file-export",
+                    "help_text": "Comma-separated list of output formats (de_results, plots, summary).",
+                    "pattern": "^(de_results|plots|summary)(,(de_results|plots|summary))*$",
+                    "default": "de_results,plots,summary"
+                }
+            }
+        },
+        "starsolo_options": {
+            "title": "STARsolo quantification options",
+            "type": "object",
+            "fa_icon": "fas fa-star",
+            "description": "Options for quantifying single-cell RNA-seq data using STARsolo.",
+            "properties": {
+                "run_starsolo": {
+                    "type": "boolean",
+                    "description": "Run STARsolo for single-cell quantification.",
+                    "fa_icon": "fas fa-play",
+                    "help_text": "Set to true to run STARsolo for single-cell RNA-seq quantification as an alternative to CellRanger.",
+                    "default": false
+                },
+                "star_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to STAR genome index directory.",
+                    "fa_icon": "fas fa-database",
+                    "help_text": "Path to the STAR genome index directory. Required when run_starsolo is true."
+                },
+                "solo_type": {
+                    "type": "string",
+                    "description": "STARsolo type for barcode/UMI structure.",
+                    "fa_icon": "fas fa-cogs",
+                    "help_text": "STARsolo type defining the structure of cell barcodes and UMIs (CB_UMI_Simple, CB_UMI_Complex, CB_samTagOut).",
+                    "enum": ["CB_UMI_Simple", "CB_UMI_Complex", "CB_samTagOut"],
+                    "default": "CB_UMI_Simple"
+                },
+                "solo_cb_start": {
+                    "type": "integer",
+                    "description": "Start position of cell barcode in read.",
+                    "fa_icon": "fas fa-map-marker-alt",
+                    "help_text": "Start position (1-based) of cell barcode in the read sequence.",
+                    "minimum": 1,
+                    "maximum": 50,
+                    "default": 1
+                },
+                "solo_cb_len": {
+                    "type": "integer",
+                    "description": "Length of cell barcode.",
+                    "fa_icon": "fas fa-ruler",
+                    "help_text": "Length of the cell barcode sequence.",
+                    "minimum": 8,
+                    "maximum": 20,
+                    "default": 16
+                },
+                "solo_umi_start": {
+                    "type": "integer",
+                    "description": "Start position of UMI in read.",
+                    "fa_icon": "fas fa-map-marker-alt",
+                    "help_text": "Start position (1-based) of UMI in the read sequence.",
+                    "minimum": 1,
+                    "maximum": 50,
+                    "default": 17
+                },
+                "solo_umi_len": {
+                    "type": "integer",
+                    "description": "Length of UMI.",
+                    "fa_icon": "fas fa-ruler",
+                    "help_text": "Length of the UMI sequence.",
+                    "minimum": 8,
+                    "maximum": 20,
+                    "default": 12
+                },
+                "solo_cb_whitelist": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Path to cell barcode whitelist file.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the cell barcode whitelist file. Optional but recommended for better cell detection."
+                },
+                "solo_features": {
+                    "type": "string",
+                    "description": "Features to quantify.",
+                    "fa_icon": "fas fa-list",
+                    "help_text": "Type of features to quantify (Gene, GeneFull, SJ).",
+                    "enum": ["Gene", "GeneFull", "SJ"],
+                    "default": "Gene"
+                },
+                "solo_multimappers": {
+                    "type": "string",
+                    "description": "How to handle multimapping reads.",
+                    "fa_icon": "fas fa-random",
+                    "help_text": "How to handle reads that map to multiple genomic locations (Unique, EM, All).",
+                    "enum": ["Unique", "EM", "All"],
+                    "default": "Unique"
+                },
+                "solo_cell_filter": {
+                    "type": "string",
+                    "description": "Cell filtering method.",
+                    "fa_icon": "fas fa-filter",
+                    "help_text": "Method for cell filtering (None for no filtering, EmptyDrops_CR for EmptyDrops-like filtering).",
+                    "enum": ["None", "EmptyDrops_CR"],
+                    "default": "None"
+                },
+                "solo_velocyto": {
+                    "type": "boolean",
+                    "description": "Enable Velocyto features for RNA velocity analysis.",
+                    "fa_icon": "fas fa-tachometer-alt",
+                    "help_text": "Set to true to enable Velocyto features for RNA velocity analysis (spliced/unspliced/ambiguous counts).",
+                    "default": false
+                }
+            }
+        },
+        "genome_index_options": {
+            "title": "Genome index preparation options",
+            "type": "object",
+            "fa_icon": "fas fa-database",
+            "description": "Options for preparing genome index using CellRanger mkref command.",
+            "properties": {
+                "build_genome_index": {
+                    "type": "boolean",
+                    "description": "Build genome index using CellRanger mkref.",
+                    "fa_icon": "fas fa-hammer",
+                    "help_text": "Set to true to build a genome index from FASTA and GTF files using CellRanger mkref command.",
+                    "default": false
+                },
+                "genome_name": {
+                    "type": "string",
+                    "description": "Name for the reference genome (e.g., GRCh38, GRCm38).",
+                    "fa_icon": "fas fa-tag",
+                    "help_text": "Specify the name for the reference genome. This will be used as the directory name for the generated index.",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "default": "custom_genome"
+                },
+                "ref_version": {
+                    "type": "string",
+                    "description": "Version identifier for the reference genome.",
+                    "fa_icon": "fas fa-code-branch",
+                    "help_text": "Specify a version identifier for the reference genome (e.g., 2024-A, v1.0).",
+                    "pattern": "^[a-zA-Z0-9._-]+$",
+                    "default": "2024-A"
+                },
+                "fasta_for_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
+                    "description": "Path to FASTA file for genome index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the FASTA file containing the reference genome sequence. Required when build_genome_index is true."
+                },
+                "gtf_for_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to GTF file for genome index preparation.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF file containing gene annotations. Should be filtered using CellRanger mkgtf if needed. Required when build_genome_index is true."
+                }
+            }
+        },
+        "gtf_processing_options": {
+            "title": "GTF processing options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "Options for processing GTF files using CellRanger mkgtf command.",
+            "properties": {
+                "gtf": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.gtf$",
+                    "description": "Path to input GTF file for processing.",
+                    "fa_icon": "far fa-file-code",
+                    "help_text": "Path to the GTF (Gene Transfer Format) file that will be processed by CellRanger mkgtf command to filter gene annotations."
+                },
+                "gene_biotypes": {
+                    "type": "string",
+                    "description": "Comma-separated list of gene biotypes to retain in filtered GTF.",
+                    "fa_icon": "fas fa-list",
+                    "help_text": "Specify which gene biotypes to retain in the filtered GTF file. If not specified, uses default CellRanger gene biotypes (protein_coding, lncRNA, IG_*, TR_* genes).",
+                    "pattern": "^[a-zA-Z0-9_,]+$",
+                    "default": "protein_coding,lncRNA,IG_C_gene,IG_D_gene,IG_J_gene,IG_LV_gene,IG_V_gene,IG_V_pseudogene,IG_J_pseudogene,IG_C_pseudogene,TR_C_gene,TR_D_gene,TR_J_gene,TR_V_gene,TR_V_pseudogene,TR_J_pseudogene"
+                },
+                "skip_gtf_processing": {
+                    "type": "boolean",
+                    "description": "Skip GTF processing step.",
+                    "fa_icon": "fas fa-ban",
+                    "help_text": "Set to true to skip the GTF processing step. Useful when using pre-processed GTF files.",
+                    "default": false
+                }
+            }
+        },
+        "trimming_options": {
+            "title": "Trimming options",
+            "type": "object",
+            "fa_icon": "fas fa-cut",
+            "description": "Options for trimming FASTQ reads based on CellRanger chemistry version.",
+            "properties": {
+                "chemistry_version": {
+                    "type": "string",
+                    "description": "CellRanger chemistry version for determining trimming parameters.",
+                    "fa_icon": "fas fa-flask",
+                    "help_text": "Specify the CellRanger chemistry version to determine appropriate trimming parameters for R1 reads. Supported versions: SC3Pv3, SC3Pv3.1, SC3Pv2, SC5Pv2, SC5Pv1, SCVDJv1",
+                    "pattern": "^SC[35]Pv[123](\\.1)?$|^SCVDJv1$",
+                    "default": "SC3Pv3"
+                },
+                "skip_trimming": {
+                    "type": "boolean",
+                    "description": "Skip R1 trimming step.",
+                    "fa_icon": "fas fa-ban",
+                    "help_text": "Set to true to skip the R1 trimming step. Useful when files are already trimmed or when using CellRanger's internal trimming.",
+                    "default": false
                 }
             }
         },
@@ -234,6 +1658,69 @@
         },
         {
             "$ref": "#/$defs/reference_genome_options"
+        },
+        {
+            "$ref": "#/$defs/simpleaf_index_options"
+        },
+        {
+            "$ref": "#/$defs/kallisto_index_options"
+        },
+        {
+            "$ref": "#/$defs/kallisto_quant_options"
+        },
+        {
+            "$ref": "#/$defs/matrix_conversion_options"
+        },
+        {
+            "$ref": "#/$defs/emptyDrops_options"
+        },
+        {
+            "$ref": "#/$defs/soupx_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_qc_options"
+        },
+        {
+            "$ref": "#/$defs/doubletfinder_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_integration_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_clustering_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_clustering_final_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_markers_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_differential_expression_options"
+        },
+        {
+            "$ref": "#/$defs/seurat_pseudobulk_de_options"
+        },
+        {
+            "$ref": "#/$defs/simpleaf_quant_options"
+        },
+        {
+            "$ref": "#/$defs/star_index_options"
+        },
+        {
+            "$ref": "#/$defs/quantification_options"
+        },
+        {
+            "$ref": "#/$defs/starsolo_options"
+        },
+        {
+            "$ref": "#/$defs/genome_index_options"
+        },
+        {
+            "$ref": "#/$defs/gtf_processing_options"
+        },
+        {
+            "$ref": "#/$defs/trimming_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

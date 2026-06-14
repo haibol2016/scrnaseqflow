@@ -1,0 +1,68 @@
+name: Seurat integration
+description: Integrate multiple single-cell RNA-seq samples using Seurat's integration methods
+keywords:
+  - single-cell
+  - integration
+  - seurat
+  - multi-sample
+  - batch-correction
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and integration
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/integration_introduction.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+  - Harmony:
+      description: Fast, sensitive and accurate integration of single-cell data
+      homepage: https://portals.broadinstitute.org/harmony/
+      documentation: https://portals.broadinstitute.org/harmony/articles/quickstart.html
+      tool_dev_url: https://github.com/immunogenomics/harmony
+      doi: 10.1038/s41592-019-0619-0
+      licence: ["MIT"]
+input:
+  - seurat_objects:
+      type: directory
+      description: Directory containing Seurat object files (.rds) from individual samples
+  - integration_method:
+      type: string
+      description: Integration method to use (fpca, cca, rpca, harmony)
+  - normalization_method:
+      type: string
+      description: Normalization method (log, sct)
+  - nfeatures:
+      type: integer
+      description: Number of features to use for integration
+  - npcs:
+      type: integer
+      description: Number of principal components to use
+  - reduction_name:
+      type: string
+      description: Name for the integrated reduction
+  - output_format:
+      type: string
+      description: Output format (integrated, plots, metrics, summary)
+output:
+  - integrated_object:
+      type: file
+      description: Integrated Seurat object (.rds file)
+      pattern: "integrated_seurat_object.rds"
+  - integration_plots:
+      type: file
+      description: Integration visualization plots
+      pattern: "integration_plots.pdf"
+  - integration_summary:
+      type: file
+      description: Integration summary report
+      pattern: "integration_summary.txt"
+  - integration_metrics:
+      type: file
+      description: Integration metrics and statistics
+      pattern: "integration_metrics.csv"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"

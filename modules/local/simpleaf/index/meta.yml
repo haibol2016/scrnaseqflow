@@ -1,0 +1,129 @@
+name: simpleaf_index
+description: Generate genome index using Simpleaf for single-cell RNA-seq analysis
+keywords:
+  - simpleaf
+  - alevin-fry
+  - genome index
+  - single cell
+  - salmon
+  - piscem
+tools:
+  - simpleaf:
+      description: |
+        Simpleaf is a modern, fast, and user-friendly tool for single-cell RNA-seq analysis.
+        It provides an easy-to-use interface for alevin-fry functionality, including
+        genome index generation optimized for single-cell data. Supports both Salmon and
+        Piscem backends for indexing, and can build genome-decoyed transcriptome indices
+        for bulk RNA-seq analysis.
+      homepage: https://github.com/COMBINE-lab/simpleaf
+      documentation: https://github.com/COMBINE-lab/simpleaf
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:simpleaf
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing genome reference metadata
+          e.g. [ id:'GRCh38', reference:'expanded' ]
+    - fasta_file:
+        type: file
+        description: |
+          Input FASTA file containing the reference genome sequence
+          Required for expanded reference (genome + GTF) indexing
+        pattern: "*.{fa,fasta}"
+        ontologies: []
+    - gtf_file:
+        type: file
+        description: |
+          Input GTF file containing gene annotations (preferably CellRanger-processed)
+          Required for expanded reference (genome + GTF) indexing
+        pattern: "*.{gtf,gff}"
+        ontologies: []
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing transcript reference metadata
+          e.g. [ id:'transcripts', reference:'direct' ]
+    - transcripts_fasta:
+        type: file
+        description: |
+          Input FASTA file containing transcript sequences
+          Required for direct reference indexing (alternative to genome + GTF)
+        pattern: "*.{fa,fasta}"
+        ontologies: []
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing probe reference metadata
+          e.g. [ id:'probes', reference:'direct' ]
+    - probe_csv:
+        type: file
+        description: |
+          Input CSV file containing probe sequences
+          Required columns: gene_id, probe_seq, probe_id, included (TRUE/FALSE)
+          Optional column: region (spliced/unspliced)
+          Required for direct reference indexing with probes
+        pattern: "*.{csv,tsv}"
+        ontologies: []
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing feature reference metadata
+          e.g. [ id:'features', reference:'direct' ]
+    - feature_csv:
+        type: file
+        description: |
+          Input CSV file containing feature sequences
+          Required columns: feature_id, feature_name, sequence
+          Required for direct reference indexing with features
+        pattern: "*.{csv,tsv}"
+        ontologies: []
+
+output:
+  simpleaf_index:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing reference metadata
+            e.g. [ id:'GRCh38', reference:'expanded' ]
+      - "*":
+          type: directory
+          description: Directory containing the Simpleaf index files
+          pattern: "*/index"
+          ontologies: []
+  ref_dir:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing reference metadata
+            e.g. [ id:'GRCh38', reference:'expanded' ]
+      - "*":
+          type: directory
+          description: Directory containing reference sequences and mapping files
+          pattern: "*/ref"
+          ontologies: []
+  t2g_map:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing reference metadata
+            e.g. [ id:'GRCh38', reference:'expanded' ]
+      - "*.tsv":
+          type: file
+          description: Transcript-to-gene mapping file (TSV format)
+          pattern: "*/ref/*.tsv"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

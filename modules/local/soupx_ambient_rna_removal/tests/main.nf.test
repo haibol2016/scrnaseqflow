@@ -1,0 +1,58 @@
+nextflow_process {
+
+    name "Test Process SOUPX_AMBIENT_REMOVAL"
+    script "../main.nf"
+    process "SOUPX_AMBIENT_REMOVAL"
+
+    tag "modules"
+    tag "modules_local"
+    tag "soupx"
+    tag "ambient_rna_removal"
+
+    test("corrects ambient RNA from cellranger output") {
+        when {
+            process {
+                """
+                // The cellranger_outs_dir should be a directory containing raw_gene_bc_matrices and filtered_gene_bc_matrices folders
+                // Expected structure: cellranger_outs_dir/
+                //                     ├── raw_gene_bc_matrices/
+                //                     └── filtered_gene_bc_matrices/
+                def cellranger_outs_dir = file(params.modules_testdata_base_path + 'cellranger/outs', checkIfExists: true)
+                
+                // Input format: tuple val(meta), path(cellranger_outs_dir)
+                input[0] = [
+                    [ id:'S10', single_end: false ],
+                    cellranger_outs_dir
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("corrects ambient RNA from cellranger output - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def cellranger_outs_dir = file(params.modules_testdata_base_path + 'cellranger/outs', checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'S10', single_end: false ],
+                    cellranger_outs_dir
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

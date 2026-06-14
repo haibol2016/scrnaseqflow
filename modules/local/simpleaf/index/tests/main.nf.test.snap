@@ -1,0 +1,228 @@
+{
+    "creates simpleaf index from genome fasta and gtf -stub": {
+        "content": [
+            {
+                "ref_dir": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "t2g.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "t2g_3col.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "simpleaf_index": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "piscem_idx.ctab:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.ectab:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.refinfo:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.sshash:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx_cfish.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "simpleaf_index.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "t2g_map": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "t2g.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "t2g_3col.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T10:51:35.680875"
+    },
+    "creates simpleaf index from genome fasta and gtf using salmon backend": {
+        "content": [
+            {
+                "ref_dir": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "roers_make-ref.json:md5,6a575c58bae8d737d1039a993f2296ea",
+                            "roers_ref.fa:md5,09606c26295513da7ba8c606694cbfb0",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4"
+                        ]
+                    ]
+                ],
+                "simpleaf_index": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "complete_ref_lens.bin:md5,256e19ffed08bec101196f4ef878500f",
+                            "ctable.bin:md5,51f0c3a1298dc4e5b61b6999f9f7b8e8",
+                            "ctg_offsets.bin:md5,f44af9fc014b93d0a885fc0931b1ace6",
+                            "duplicate_clusters.tsv:md5,36563af9b5b0040c7e5f8339eccd7a36",
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "info.json:md5,f2d8e09ebcce0bbba94074d3a00be3ac",
+                            "mphf.bin:md5,0bec4701284f9de58c4ce3e522df140a",
+                            "pos.bin:md5,ab0275b95854f5fe0d6316612696b1f1",
+                            "pre_indexing.log:md5,62799d7e6b9fb9c4d86a7141e93eafab",
+                            "rank.bin:md5,cb8bdfb3df4496418ea6a12594b87365",
+                            "refAccumLengths.bin:md5,c8a21c14c77d1a6fd35111254cc7242d",
+                            "ref_indexing.log:md5,4b37f95b704794eb2aee8310ea7e9c01",
+                            "reflengths.bin:md5,d1d58b352b1c87a4083f48fcc4ca1e40",
+                            "refseq.bin:md5,a56b19cc24233314a118dffc7aa4e798",
+                            "seq.bin:md5,1ff4cd64b11b08571069a84cb85b0603",
+                            "simpleaf_index.json:md5,d4ab60a286965334e81eacc361db1e6b",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4",
+                            "versionInfo.json:md5,d2c799050e81aa6e282ac8a73e773941"
+                        ]
+                    ]
+                ],
+                "t2g_map": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T11:14:10.261524"
+    },
+    "creates simpleaf index from genome fasta and gtf using salmon backend -stub": {
+        "content": [
+            {
+                "ref_dir": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "t2g.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "t2g_3col.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "simpleaf_index": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "piscem_idx.ctab:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.ectab:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.refinfo:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx.sshash:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "piscem_idx_cfish.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "simpleaf_index.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "t2g_map": [
+                    [
+                        {
+                            "id": "simpleaf_stub"
+                        },
+                        [
+                            "t2g.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "t2g_3col.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T11:08:12.863078"
+    },
+    "creates simpleaf index from genome fasta and gtf": {
+        "content": [
+            {
+                "ref_dir": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "roers_make-ref.json:md5,6a575c58bae8d737d1039a993f2296ea",
+                            "roers_ref.fa:md5,09606c26295513da7ba8c606694cbfb0",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4"
+                        ]
+                    ]
+                ],
+                "simpleaf_index": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "complete_ref_lens.bin:md5,256e19ffed08bec101196f4ef878500f",
+                            "ctable.bin:md5,ec485f6c1216725dbb17b484f40cc200",
+                            "ctg_offsets.bin:md5,f44af9fc014b93d0a885fc0931b1ace6",
+                            "duplicate_clusters.tsv:md5,36563af9b5b0040c7e5f8339eccd7a36",
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "info.json:md5,f2d8e09ebcce0bbba94074d3a00be3ac",
+                            "mphf.bin:md5,0bec4701284f9de58c4ce3e522df140a",
+                            "pos.bin:md5,ee5f010c8aaf67ffbe3d542838daced5",
+                            "pre_indexing.log:md5,56665e02caf1606f9492be1e7935550f",
+                            "rank.bin:md5,cb8bdfb3df4496418ea6a12594b87365",
+                            "refAccumLengths.bin:md5,c8a21c14c77d1a6fd35111254cc7242d",
+                            "ref_indexing.log:md5,5f1c2e5d30c2d47edb5835a4e0fa5630",
+                            "reflengths.bin:md5,d1d58b352b1c87a4083f48fcc4ca1e40",
+                            "refseq.bin:md5,a56b19cc24233314a118dffc7aa4e798",
+                            "seq.bin:md5,1ddec30e4018d2bb3c8181ea3f35b29e",
+                            "simpleaf_index.json:md5,d4ab60a286965334e81eacc361db1e6b",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4",
+                            "versionInfo.json:md5,d2c799050e81aa6e282ac8a73e773941"
+                        ]
+                    ]
+                ],
+                "t2g_map": [
+                    [
+                        {
+                            "id": "GRCh38.chr21",
+                            "reference": "expanded"
+                        },
+                        [
+                            "gene_id_to_name.tsv:md5,50a6a4440c04a6a73ec0257f785e304f",
+                            "t2g_3col.tsv:md5,91466477c30c38ff15eca7e4d39580e4"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T11:05:04.392547"
+    }
+}

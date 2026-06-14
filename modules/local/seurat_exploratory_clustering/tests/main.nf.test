@@ -1,0 +1,109 @@
+nextflow_process {
+
+    name "Test Process SEURAT_EXPLORATORY_CLUSTERING"
+    script "../main.nf"
+    process "SEURAT_EXPLORATORY_CLUSTERING"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "clustering"
+    tag "seurat_exploratory_clustering"
+
+    test("performs exploratory clustering with Leiden algorithm") {
+        when {
+            process {
+                """
+                // Input format: path seurat_object (directory containing .rds file)
+                // The seurat_object should be a directory containing a Seurat object .rds file
+                def seurat_object_dir = file(params.modules_testdata_base_path + 'seurat/seurat_object', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_dir.exists()) {
+                    seurat_object_dir = file(params.modules_testdata_base_path + 'seurat/test_seurat_object', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_dir  // path seurat_object
+                input[1] = 30                  // npcs
+                input[2] = 0.1                 // resolution_min
+                input[3] = 1.5                 // resolution_max
+                input[4] = 0.1                 // resolution_step
+                input[5] = 4                   // algorithm (1=originalLouvain, 2=Louvain multilevel, 3=SLM, 4=Leiden)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs exploratory clustering with Leiden algorithm - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_dir = file(params.modules_testdata_base_path + 'seurat/seurat_object', checkIfExists: false)
+                
+                input[0] = seurat_object_dir  // path seurat_object
+                input[1] = 30                  // npcs
+                input[2] = 0.1                 // resolution_min
+                input[3] = 1.5                 // resolution_max
+                input[4] = 0.1                 // resolution_step
+                input[5] = 4                   // algorithm (Leiden)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs exploratory clustering with original Louvain algorithm") {
+        when {
+            process {
+                """
+                def seurat_object_dir = file(params.modules_testdata_base_path + 'seurat/seurat_object', checkIfExists: false)
+                
+                input[0] = seurat_object_dir  // path seurat_object
+                input[1] = 30                  // npcs
+                input[2] = 0.1                 // resolution_min
+                input[3] = 1.0                 // resolution_max
+                input[4] = 0.1                 // resolution_step
+                input[5] = 1                   // algorithm (originalLouvain)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs exploratory clustering with Louvain multilevel refinement") {
+        when {
+            process {
+                """
+                def seurat_object_dir = file(params.modules_testdata_base_path + 'seurat/seurat_object', checkIfExists: false)
+                
+                input[0] = seurat_object_dir  // path seurat_object
+                input[1] = 30                  // npcs
+                input[2] = 0.1                 // resolution_min
+                input[3] = 1.0                 // resolution_max
+                input[4] = 0.1                 // resolution_step
+                input[5] = 2                   // algorithm (Louvain with multilevel refinement)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

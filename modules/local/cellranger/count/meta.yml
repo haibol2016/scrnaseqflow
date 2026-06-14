@@ -1,0 +1,63 @@
+name: cellranger_count
+description: Perform gene expression quantification using CellRanger count command
+keywords:
+  - cellranger
+  - quantification
+  - gene expression
+  - single cell
+  - count
+tools:
+  - cellranger:
+      description: |
+        Cell Ranger is a set of analysis pipelines that process Chromium single cell 
+        feature barcoding output to align reads, generate feature-barcode matrices, 
+        and perform clustering and gene expression analysis.
+      homepage: https://www.10xgenomics.com/support/software/cell-ranger
+      documentation: https://www.10xgenomics.com/support/software/cell-ranger
+      licence: ["Commercial"]
+      identifier: biotools:cellranger
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - fastq_files:
+        type: file
+        description: |
+          List of FASTQ files (R1 and R2 for paired-end, R1 only for single-end)
+          Files should be renamed to CellRanger format
+        pattern: "*_S1_L001_R*_001.fastq.gz"
+        ontologies: []
+  - transcriptome:
+      type: file
+      description: |
+        Path to CellRanger reference transcriptome directory
+      pattern: "*"
+      ontologies: []
+
+output:
+  outs:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "**/outs/**":
+          type: directory
+          description: CellRanger outs directory
+          pattern: "**/outs/**"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies: []
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

@@ -1,0 +1,41 @@
+name: scran find markers
+description: Find cluster markers using scran scoreMarkers with wild type samples only
+keywords:
+  - single-cell
+  - markers
+  - scran
+  - differential-expression
+  - scoreMarkers
+  - wild-type
+tools:
+  - scran:
+      description: R package for single-cell RNA-seq analysis with scoreMarkers function
+      homepage: https://github.com/LTLA/scran
+      documentation: https://bioconductor.org/packages/scran
+      tool_dev_url: https://github.com/LTLA/scran
+      doi: 10.1038/nbt.4096
+      licence: ["GPL-3.0-or-later"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) from clustering analysis
+  - cluster_column:
+      type: string
+      description: Name of the cluster column in metadata
+  - wildtype_samples:
+      type: string
+      description: Comma-separated list of wild type sample names to filter by
+
+output:
+  - cluster_markers_excel:
+      type: file
+      description: Excel workbook with cluster markers organized by cluster
+      pattern: "scran_scoreMarkers_by_cluster.xlsx"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+
+authors:
+  - "@haiboliu"
+

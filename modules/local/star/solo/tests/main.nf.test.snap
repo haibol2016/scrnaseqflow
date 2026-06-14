@@ -1,0 +1,438 @@
+{
+    "processes paired-end FASTQ files with STARsolo": {
+        "content": [
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Aligned.sortedByCoord.out.bam:md5,82ab123c39108e04822bd36c2f165c87"
+                    ]
+                ],
+                "bam_sorted": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Aligned.sortedByCoord.out.bam:md5,82ab123c39108e04822bd36c2f165c87"
+                    ]
+                ],
+                "bam_unsorted": [
+                    
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "Barcodes.stats:md5,d36065ac884ac380f55f74694c0169f8",
+                            [
+                                "CellReads.stats:md5,bd49d13ac8873ee8cbd70d49ee73f172",
+                                "Features.stats:md5,b8513ab5becafa624ff2811956dbf373",
+                                "Summary.csv:md5,9618e6c519f137a2d44d2e43112b8597",
+                                [
+                                    "barcodes.tsv.gz:md5,1db4b757976427bfff1757e6c70ef194",
+                                    "features.tsv.gz:md5,ad6902033b8a793911292d77d18d4863",
+                                    "matrix.mtx.gz:md5,e37e42fc122c17cebf248dc00d5ab31a"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "fastq_unmapped": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "Sample_X.unmapped_1.fastq.gz:md5,156546146e4efc129606b806700353ea",
+                            "Sample_X.unmapped_2.fastq.gz:md5,2f56e4913e91bc81fc84979dec8de758"
+                        ]
+                    ]
+                ],
+                "filtered_counts": [
+                    
+                ],
+                "log_final": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.final.out:md5,14e66829cfce48122dc0b71dc366733d"
+                    ]
+                ],
+                "log_out": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.out:md5,dd888eb007e7a34c371ce00472c26d64"
+                    ]
+                ],
+                "log_progress": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.progress.out:md5,b2bd061d6cbaaf3d6d3b1fed547f69b8"
+                    ]
+                ],
+                "raw_counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz:md5,1db4b757976427bfff1757e6c70ef194",
+                            "features.tsv.gz:md5,ad6902033b8a793911292d77d18d4863",
+                            "matrix.mtx.gz:md5,e37e42fc122c17cebf248dc00d5ab31a"
+                        ]
+                    ]
+                ],
+                "sjtab": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.SJ.out.tab:md5,7f6acb799979703903fa4a339b25f66c"
+                    ]
+                ],
+                "summary_csv": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Summary.csv:md5,9618e6c519f137a2d44d2e43112b8597"
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-12T15:14:48.525811"
+    },
+    "processes single-end FASTQ files with STARsolo - stub": {
+        "content": [
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        [
+                            "Sample_X.Aligned.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.sortedByCoord.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.toTranscriptome.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.unsorted.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "bam_sorted": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Sample_X.Aligned.sortedByCoord.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bam_unsorted": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Sample_X.Aligned.unsorted.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        [
+                            [
+                                "Summary.csv:md5,7ab3d74cb9a80966e294a26901d210ad",
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,f7b81a75a33d60b718c0906cd930df91"
+                                ],
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ]
+                            ],
+                            [
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ],
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "fastq_unmapped": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        [
+                            "Sample_X.unmapped_1.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0",
+                            "Sample_X.unmapped_2.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                        ]
+                    ]
+                ],
+                "filtered_counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        [
+                            "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                            "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                            "matrix.mtx:md5,f7b81a75a33d60b718c0906cd930df91"
+                        ]
+                    ]
+                ],
+                "log_final": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Sample_X.Log.final.out:md5,3b3fd00ed3f46462b007783396602253"
+                    ]
+                ],
+                "log_out": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Sample_X.Log.out:md5,dd1b7f416f640ec9f64f415263a8bc52"
+                    ]
+                ],
+                "log_progress": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Sample_X.Log.progress.out:md5,325339a1714c7a473f07371fc971d0f7"
+                    ]
+                ],
+                "raw_counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        [
+                            "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                            "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                            "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                        ]
+                    ]
+                ],
+                "sjtab": [
+                    
+                ],
+                "summary_csv": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": true
+                        },
+                        "Summary.csv:md5,7ab3d74cb9a80966e294a26901d210ad"
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-12T15:09:11.032019"
+    },
+    "processes paired-end FASTQ files with STARsolo - stub": {
+        "content": [
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "Sample_X.Aligned.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.sortedByCoord.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.toTranscriptome.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Sample_X.Aligned.unsorted.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "bam_sorted": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Aligned.sortedByCoord.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bam_unsorted": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Aligned.unsorted.out.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            [
+                                "Summary.csv:md5,7ab3d74cb9a80966e294a26901d210ad",
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,f7b81a75a33d60b718c0906cd930df91"
+                                ],
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ]
+                            ],
+                            [
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ],
+                                [
+                                    "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                                    "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                                    "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "fastq_unmapped": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "Sample_X.unmapped_1.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0",
+                            "Sample_X.unmapped_2.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                        ]
+                    ]
+                ],
+                "filtered_counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                            "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                            "matrix.mtx:md5,f7b81a75a33d60b718c0906cd930df91"
+                        ]
+                    ]
+                ],
+                "log_final": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.final.out:md5,3b3fd00ed3f46462b007783396602253"
+                    ]
+                ],
+                "log_out": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.out:md5,dd1b7f416f640ec9f64f415263a8bc52"
+                    ]
+                ],
+                "log_progress": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Sample_X.Log.progress.out:md5,325339a1714c7a473f07371fc971d0f7"
+                    ]
+                ],
+                "raw_counts": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv:md5,4533885566d59a4027f1d78d00c8ece2",
+                            "features.tsv:md5,39599943c66c7cf3588f25cf078c1f20",
+                            "matrix.mtx:md5,648b3a5ec513e9bc65afe1a8fbf93c76"
+                        ]
+                    ]
+                ],
+                "sjtab": [
+                    
+                ],
+                "summary_csv": [
+                    [
+                        {
+                            "id": "Sample_X",
+                            "single_end": false
+                        },
+                        "Summary.csv:md5,7ab3d74cb9a80966e294a26901d210ad"
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-12T15:09:03.568155"
+    }
+}

@@ -1,0 +1,72 @@
+name: seurat_to_loom
+description: Convert Seurat object to loom format for RNA velocity analysis
+keywords:
+  - seurat
+  - loom
+  - conversion
+  - single cell
+  - rna velocity
+  - velocyto
+tools:
+  - Seurat:
+      description: |
+        Seurat is an R toolkit for single cell genomics. This module uses Seurat
+        to read Seurat objects and convert them to loom format.
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/get_started.html
+      licence: ["MIT"]
+      identifier: biotools:seurat
+  - SeuratDisk:
+      description: |
+        SeuratDisk is an R package that provides tools for converting between
+        Seurat objects and other formats, including loom format.
+      homepage: https://mojaveazure.github.io/seurat-disk/
+      documentation: https://mojaveazure.github.io/seurat-disk/
+      licence: ["MIT"]
+      identifier: biotools:seuratdisk
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1', type:'seurat' ]
+    - seurat_object:
+        type: file
+        description: |
+          Seurat object file (.rds) containing single-cell data
+        pattern: "*.rds"
+        ontologies: []
+  - output_filename:
+      type: string
+      description: |
+        Name of the output loom file
+      pattern: ".*\\.loom$"
+      ontologies: []
+
+output:
+  loom_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1', type:'seurat' ]
+      - "*.loom":
+          type: file
+          description: Loom file converted from Seurat object
+          pattern: "*.loom"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"
+

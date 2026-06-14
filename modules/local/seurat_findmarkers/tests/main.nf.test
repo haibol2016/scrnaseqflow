@@ -1,0 +1,97 @@
+nextflow_process {
+
+    name "Test Process SEURAT_FINDMARKERS"
+    script "../main.nf"
+    process "SEURAT_FINDMARKERS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "markers"
+    tag "findmarkers"
+
+    test("finds cluster markers using wild type samples") {
+        when {
+            process {
+                """
+                // Input format: tuple val(algorithm), path(seurat_object), val cluster_column, 
+                // val wildtype_samples, val test_use, val logfc_threshold, val only_pos
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    [algorithm: 4],                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "WT1,WT2"                // val wildtype_samples
+                input[3] = "wilcox"                 // val test_use
+                input[4] = 0.25                     // val logfc_threshold
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("finds cluster markers using wild type samples - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = [
+                    [algorithm: 4],                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "WT1"                    // val wildtype_samples
+                input[3] = "wilcox"                 // val test_use
+                input[4] = 0.25                     // val logfc_threshold
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("finds cluster markers with different test method") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    [algorithm: 4],                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "WT1"                    // val wildtype_samples
+                input[3] = "t"                      // val test_use (t-test)
+                input[4] = 0.5                      // val logfc_threshold
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

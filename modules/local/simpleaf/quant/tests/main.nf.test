@@ -1,0 +1,131 @@
+nextflow_process {
+
+    name "Test Process SIMPLEAF_QUANT"
+    script "../main.nf"
+    process "SIMPLEAF_QUANT"
+    
+    tag "modules"
+    tag "modules_local"
+    tag "simpleaf"
+    tag "simpleaf/quant"
+
+    setup {
+        run ("SIMPLEAF_INDEX", alias: "SIMPLEAF_INDEX_SALMON") {
+            script "../../index/main.nf"
+
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa", checkIfExists: true)
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf", checkIfExists: true)
+                
+                // Input format:
+                // input[0]: tuple val(genome_meta), path(fasta_file), path(gtf_file)
+                // input[1]: tuple val(transcripts_meta), path(transcripts_fasta) // optional
+                // input[2]: tuple val(probe_meta), path(probe_csv) // optional
+                // input[3]: tuple val(feature_meta), path(feature_csv) // optional
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file,
+                    gtf_file
+                ]
+                input[1] = channel.of([[:], []])  // transcripts_fasta not needed for expanded reference
+                input[2] = channel.of([[:], []])  // probe_csv not needed for expanded reference
+                input[3] = channel.of([[:], []])  // feature_csv not needed for expanded reference
+                """
+            }
+        }
+    }
+  
+    test("quantifies paired-end FASTQ files with 10xv3 chemistry using cr-like resolution -stub") {
+        options "-stub"
+        when {
+               params {
+                use_piscem: true
+               }
+
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                
+                // Input format:
+                // input[0]: tuple val(read_meta), val(chemistry), path(fastq_files)
+                // input[1]: tuple val(index_meta), path(simpleaf_index), path(t2g_map)
+                // input[2]: tuple val(filter_meta), val(cell_filter), path(whitelist_file), val(expected_number_cellbarcodes)
+                // input[3]: val resolution
+                input[0] = [
+                    [ id:'SRR8599150', single_end:false ],
+                    '10xv3',
+                    [ r1, r2 ]
+                ]
+
+
+                //Extract paths from tuple outputs: simpleaf_index and t2g_map are tuples [meta, path]
+                //Use a simpler approach: combine channels and map in one step, but avoid .first() to prevent recursion
+                def index_ch = SIMPLEAF_INDEX_SALMON.out.simpleaf_index
+                def t2g_ch = SIMPLEAF_INDEX_SALMON.out.t2g_map
+                input[1] = index_ch.combine(t2g_ch, by : 0)
+                input[2] = [
+                    [ id:'SRR8599150' ],
+                    'knee',
+                    [],
+                    0
+                ]
+                input[3] = Channel.of('cr-like')
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+    
+    // not run on MacOS
+    test("quantifies paired-end FASTQ files with 10xv3 chemistry using cr-like resolution") {
+       
+        when {
+               params {
+                use_piscem: true
+               }
+
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz", checkIfExists: true)
+                
+                // Input format:
+                // input[0]: tuple val(read_meta), val(chemistry), path(fastq_files)
+                // input[1]: tuple val(index_meta), path(simpleaf_index), path(t2g_map)
+                // input[2]: tuple val(filter_meta), val(cell_filter), path(whitelist_file), val(expected_number_cellbarcodes)
+                // input[3]: val resolution
+                input[0] = [
+                    [ id:'SRR8599150', single_end:false ],
+                    '10xv3',
+                    [ r1, r2 ]
+                ]
+
+
+                //Extract paths from tuple outputs: simpleaf_index and t2g_map are tuples [meta, path]
+                //Use a simpler approach: combine channels and map in one step, but avoid .first() to prevent recursion
+                def index_ch = SIMPLEAF_INDEX_SALMON.out.simpleaf_index
+                def t2g_ch = SIMPLEAF_INDEX_SALMON.out.t2g_map
+                input[1] = index_ch.combine(t2g_ch, by : 0)
+                input[2] = [
+                    [ id:'SRR8599150' ],
+                    'knee',
+                    [],
+                    0
+                ]
+                input[3] = Channel.of('cr-like')
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+}

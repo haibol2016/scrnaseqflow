@@ -1,0 +1,61 @@
+nextflow_process {
+
+    name "Test Process CELLRANGER_MKGTF"
+    script "../main.nf"
+    process "CELLRANGER_MKGTF"
+    
+    
+    tag "modules"
+    tag "modules_local"
+    tag "cellranger"
+    tag "cellranger/mkgtf"
+
+    test("filters GTF file by gene biotypes (default)") {
+        when {
+            process {
+                """
+                input[0] = file("${projectDir}/assets/reference/kallistobustools/gencode.VM26.chr19_10k.gtf.gz")
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match() 
+        }
+    }
+
+    test("filters GTF file by gene biotypes (custom)") { 
+        setup {
+            config "./nextflow.config"
+        }
+        when {
+            process {
+                """
+                input[0] = file("${projectDir}/assets/reference/kallistobustools/gencode.VM26.chr19_10k.gtf.gz")
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match() 
+        }
+    }
+
+    test("filters GTF file by gene biotypes -stub") { 
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = file("${projectDir}/assets/reference/kallistobustools/gencode.VM26.chr19_10k.gtf.gz")
+                """
+            }
+        }
+    }
+    then {
+        assert process.success
+        assert snapshot(sanitizeOutput(process.out)).match() 
+    }   
+}
+

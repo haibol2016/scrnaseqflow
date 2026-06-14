@@ -1,0 +1,86 @@
+nextflow_process {
+
+    name "Test Process SCCCOMP_ANALYSIS"
+    script "../main.nf"
+    process "SCCCOMP_ANALYSIS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "sccomp"
+    tag "differential_composition"
+    tag "cell_composition"
+
+    test("performs sccomp analysis") {
+        when {
+            process {
+                """
+                // Input format: path seurat_object, val cluster_column, val condition_column, val contrasts
+                // The seurat_object should be a .rds file containing a Seurat object
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds  // path seurat_object
+                input[1] = "seurat_clusters"  // val cluster_column
+                input[2] = "group"             // val condition_column
+                input[3] = "condition1-condition2"  // val contrasts
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs sccomp analysis - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = seurat_object_rds  // path seurat_object
+                input[1] = "seurat_clusters"  // val cluster_column
+                input[2] = "group"             // val condition_column
+                input[3] = "condition1-condition2"  // val contrasts
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs sccomp analysis with multiple contrasts") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds  // path seurat_object
+                input[1] = "seurat_clusters"  // val cluster_column
+                input[2] = "group"             // val condition_column
+                input[3] = "condition1-condition2,condition1-condition3"  // val contrasts (multiple)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

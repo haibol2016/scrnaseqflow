@@ -1,0 +1,62 @@
+name: trim_R1
+description: Trim R1 reads based on CellRanger chemistry version using cutadapt
+keywords:
+  - trimming
+  - cutadapt
+  - cellranger
+  - chemistry
+  - adapter removal
+tools:
+  - cutadapt:
+      description: |
+        Cutadapt finds and removes adapter sequences, primers, poly-A tails and other 
+        types of unwanted sequence from your high-throughput sequencing reads.
+      homepage: https://cutadapt.readthedocs.io/
+      documentation: https://cutadapt.readthedocs.io/en/stable/
+      licence: ["MIT"]
+      identifier: biotools:cutadapt
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - reads:
+        type: file
+        description: |
+          List of input FastQ files of size 1 and 2 for single-end and paired-end data,
+          respectively. Files should be renamed to CellRanger format.
+        ontologies: []
+  - chemistry_version:
+      type: string
+      description: |
+        CellRanger chemistry version (SC3Pv3, SC3Pv3.1, SC3Pv2, SC5Pv2, SC5Pv1, SCVDJv1)
+      pattern: "^SC[35]Pv[123](\\.1)?$|^SCVDJv1$"
+      ontologies: []
+
+output:
+  trimmed_reads:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*_trimmed.fastq.gz":
+          type: file
+          description: Trimmed FASTQ files based on chemistry version
+          pattern: "*_trimmed.fastq.gz"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

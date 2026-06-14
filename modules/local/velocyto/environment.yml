@@ -1,0 +1,7 @@
+name: velocyto
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - velocyto=0.17.17
+  - samtools=1.18

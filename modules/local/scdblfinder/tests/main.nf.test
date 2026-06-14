@@ -1,0 +1,30 @@
+nextflow.enable.dsl = 2
+
+include { SCDBLFINDER } from '../main'
+
+workflow test_scdblfinder {
+    // Create test data
+    Channel
+        .fromList([ [id: 'test_sample', single_end: false] ])
+        .set { ch_test_samples }
+
+    // Create test matrix directory
+    Channel
+        .fromPath('test_data/matrix_dir')
+        .set { ch_test_matrix }
+
+    SCDBLFINDER (
+        ch_test_samples,
+        ch_test_matrix,
+        "cellranger",     // tool_type
+        0.075,            // doublet_rate
+        "none",           // clusters (none for auto-detection)
+        "none",           // aggregate_features (default)
+        0,                // n_neighbors (0 for default)
+        0,                // training_samples (0 for default)
+        0,                // max_depth (0 for default)
+        1,                // verbosity
+        "filtered,seurat,metrics,plots,summary"  // output_format
+    )
+}
+

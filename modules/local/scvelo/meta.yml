@@ -1,0 +1,142 @@
+name: scvelo
+description: Perform improved RNA velocity analysis using scVelo
+keywords:
+  - scvelo
+  - rna velocity
+  - single cell
+  - velocity analysis
+  - stochastic
+  - dynamics
+tools:
+  - scvelo:
+      description: |
+        scVelo is a library for the analysis of RNA velocity in single cells.
+        It provides improved methods for RNA velocity estimation and analysis,
+        including stochastic modeling and confidence estimation.
+      homepage: https://scvelo.readthedocs.io/
+      documentation: https://scvelo.readthedocs.io/en/stable/VelocityBasics.html
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:scvelo
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - loom_file:
+        type: file
+        description: |
+          Loom file from velocyto containing spliced/unspliced counts
+        pattern: "*.loom"
+        ontologies: []
+  - min_shared_counts:
+      type: integer
+      description: |
+        Minimum number of shared counts for gene filtering
+      minimum: 1
+      maximum: 1000
+      ontologies: []
+  - n_top_genes:
+      type: integer
+      description: |
+        Number of top genes to keep after filtering
+      minimum: 100
+      maximum: 10000
+      ontologies: []
+  - n_pcs:
+      type: integer
+      description: |
+        Number of principal components for moment computation
+      minimum: 10
+      maximum: 100
+      ontologies: []
+  - n_neighbors:
+      type: integer
+      description: |
+        Number of neighbors for moment computation
+      minimum: 10
+      maximum: 100
+      ontologies: []
+  - analysis_mode:
+      type: string
+      description: |
+        Analysis mode for velocity estimation. Options: 'global' (all cells together),
+        'per_lineage' (separate analysis for each cluster/lineage), or 'both'
+        (run both global and per-lineage analyses). Default: 'global'
+      pattern: "^(global|per_lineage|both)$"
+      ontologies: []
+  - min_corr:
+      type: number
+      description: |
+        Minimum correlation threshold for ranking dynamical genes
+      minimum: 0.0
+      maximum: 1.0
+      ontologies: []
+  - min_cells_per_lineage:
+      type: integer
+      description: |
+        Minimum number of cells required per lineage for per-lineage analysis.
+        Lineages with fewer cells will be skipped.
+      minimum: 10
+      maximum: 10000
+      ontologies: []
+
+output:
+  velocity_data:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.h5ad":
+          type: file
+          description: Processed AnnData object with velocity information
+          pattern: "*_velocity.h5ad"
+          ontologies: []
+  velocity_plots:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.pdf":
+          type: file
+          description: PDF file containing velocity visualization plots
+          pattern: "*_velocity_plots.pdf"
+          ontologies: []
+  velocity_summary:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.txt":
+        type: file
+        description: Text file with velocity analysis summary statistics
+        pattern: "*_velocity_summary.txt"
+        ontologies: []
+  velocity_genes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.csv":
+        type: file
+        description: CSV file containing ranked dynamical genes per cluster/lineage
+        pattern: "*_dynamical_genes.csv"
+        ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

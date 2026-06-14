@@ -1,0 +1,83 @@
+name: SoupX ambient RNA removal
+description: Remove ambient RNA contamination using SoupX package
+keywords:
+  - single-cell
+  - ambient-rna
+  - SoupX
+  - contamination-correction
+tools:
+  - SoupX:
+      description: R package for removing ambient RNA contamination from droplet-based single-cell RNA-seq data
+      homepage: https://github.com/constantAmateur/SoupX
+      documentation: https://github.com/constantAmateur/SoupX
+      tool_dev_url: https://github.com/constantAmateur/SoupX
+      doi: 10.1101/303727
+      licence: ["GPL-3.0-or-later"]
+input:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - raw_matrix_dir:
+      type: directory
+      description: Directory containing raw quantification output matrices
+  - filtered_matrix_dir:
+      type: directory
+      description: Directory containing filtered quantification output matrices
+  - tool_type:
+      type: string
+      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+  - clustering_method:
+      type: string
+      description: Clustering method for SoupX (louvain, leiden, kmeans, none)
+  - contamination_range:
+      type: string
+      description: Expected contamination range (min,max) for autoEstCont
+  - force_accept:
+      type: boolean
+      description: Force accept contamination estimates even if they seem high
+  - manual_contamination:
+      type: number
+      description: Manually specify contamination fraction (0-1) instead of auto-estimation
+  - round_to_int:
+      type: boolean
+      description: Round adjusted counts to integers
+  - verbose:
+      type: boolean
+      description: Enable verbose output
+
+output:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - corrected_matrix:
+      type: directory
+      description: Directory containing SoupX-corrected Matrix Market format files
+      pattern: "*_soupx_corrected/"
+  - results_csv:
+      type: file
+      description: CSV file with SoupX results for all cells
+      pattern: "*_soupx_results.csv"
+  - summary_txt:
+      type: file
+      description: Text file with SoupX processing summary statistics
+      pattern: "*_soupx_summary.txt"
+  - plots_pdf:
+      type: file
+      description: PDF file with diagnostic plots
+      pattern: "*_soupx_plots.pdf"
+  - log_txt:
+      type: file
+      description: Log file with detailed processing information
+      pattern: "*_soupx_log.txt"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+
+authors:
+  - "@nf-core"
+  - "@haiboliu"

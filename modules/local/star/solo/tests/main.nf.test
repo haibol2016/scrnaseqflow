@@ -1,0 +1,141 @@
+nextflow_process {
+
+    name "Test Process STARSOLO"
+    script "../main.nf"
+    process "STARSOLO"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_local"
+    tag "star"
+    tag "star/solo"
+    tag "star/mkref"
+    tag "starsolo"
+    tag "gunzip"
+    tag "nf-core/gunzip"
+
+    setup {
+        // uncompress the fasta file, separately for STAR_MKREF and STARSOLO   
+        run("GUNZIP", alias: "GUNZIP_FASTA") {
+            script "../../../../nf-core/gunzip/main.nf"
+            process {
+                """
+                def fasta_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.dna.chromosome.21.fa.gz", checkIfExists: true)
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    fasta_file
+                ]
+                """
+            }
+        }
+
+        run("GUNZIP", alias: "GUNZIP_GTF") {
+            script "../../../../nf-core/gunzip/main.nf"
+            process {
+                """
+                def gtf_file = file("${projectDir}/assets/GRCh38.chr21/Homo_sapiens.GRCh38.115.chr21.gtf.gz", checkIfExists: true)
+                input[0] = [
+                    [ id:'GRCh38.chr21' ],
+                    gtf_file
+                ]
+                """
+            }
+        }
+
+        run("STAR_MKREF") {
+            script "../../mkref/main.nf"
+            process {
+                """
+                // GUNZIP.out.gunzip already outputs tuple [meta, file] which matches STAR_MKREF input format
+                // Just pass the channels directly
+                input[0] = GUNZIP_FASTA.out.gunzip
+                input[1] = GUNZIP_GTF.out.gunzip
+                input[2] = 99
+                """
+            }
+        }
+    }
+
+    test("processes paired-end FASTQ files with STARsolo") {
+
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/cellranger/Sample_X_S1_L001_R1_001.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/cellranger/Sample_X_S1_L001_R2_001.fastq.gz", checkIfExists: true)
+                def whitelist = file("${projectDir}/assets/reference/10x_V2_barcode_whitelist_sub500", checkIfExists: true)
+                
+                // Input format: 
+                // input[0]: tuple val(meta), path(fastq_files)
+                // input[1]: tuple val(index_meta), path(star_index)
+                // input[2]: tuple val(gtf_meta), path(gtf_file) // optional
+                // input[3]: tuple val(solo_cb_whitelist_meta), path(solo_cb_whitelist_file)
+                input[0] = [
+                    [ id:'Sample_X', single_end: false ],
+                    [ r1, r2 ]
+                ]
+                input[1] = STAR_MKREF.out.star_index
+                input[2] = GUNZIP_GTF.out.gunzip
+                input[3] = [ [ id:'whitelist' ], whitelist ]    // whitelist is a file, so we need to wrap it in a tuple
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("processes paired-end FASTQ files with STARsolo - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/cellranger/Sample_X_S1_L001_R1_001.fastq.gz", checkIfExists: true)
+                def r2 = file("${projectDir}/assets/testdata/cellranger/Sample_X_S1_L001_R2_001.fastq.gz", checkIfExists: true)
+                def whitelist = file("${projectDir}/assets/reference/10x_V2_barcode_whitelist_sub500", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'Sample_X', single_end: false ],
+                    [ r1, r2 ]
+                ]
+                input[1] = STAR_MKREF.out.star_index
+                input[2] = GUNZIP_GTF.out.gunzip
+                input[3] = [ [ id:'whitelist' ], whitelist ]    // whitelist is a file, so we need to wrap it in a tuple
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("processes single-end FASTQ files with STARsolo - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/cellranger/Sample_X_S1_L001_R1_001.fastq.gz", checkIfExists: true)
+                def whitelist = file("${projectDir}/assets/reference/10x_V2_barcode_whitelist_sub500", checkIfExists: true)
+                
+                input[0] = [
+                    [ id:'Sample_X', single_end: true ],
+                    [ r1 ]
+                ]
+                input[1] = STAR_MKREF.out.star_index
+                input[2] = GUNZIP_GTF.out.gunzip
+                input[3] = [ [ id:'whitelist' ], whitelist ]    // whitelist is a file, so we need to wrap it in a tuple
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

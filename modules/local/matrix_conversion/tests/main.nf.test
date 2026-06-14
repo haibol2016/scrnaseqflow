@@ -1,0 +1,13 @@
+nextflow.enable.dsl=2
+
+include { MATRIX_CONVERSION } from '../main'
+
+workflow test_matrix_conversion {
+    input = [ [id: 'test_sample', single_end: false], file('matrix_dir', checkIfExists: true) ]
+    output_format = 'h5ad,csv,tsv'
+    add_gene_symbols = true
+    add_cell_metadata = true
+    sparse_format = true
+
+    MATRIX_CONVERSION ( input, output_format, add_gene_symbols, add_cell_metadata, sparse_format )
+}

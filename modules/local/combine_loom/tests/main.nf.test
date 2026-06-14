@@ -1,0 +1,89 @@
+nextflow_process {
+
+    name "Test Process COMBINE_LOOM"
+    script "../main.nf"
+    process "COMBINE_LOOM"
+
+    tag "modules"
+    tag "modules_local"
+    tag "loom"
+    tag "combine"
+    tag "merge"
+
+    test("combines multiple loom files into a single file") {
+        when {
+            process {
+                """
+                // Input format: path(loom_files), val output_filename
+                // The loom_files can be a single file or a list of files
+                def loom_file1 = file(params.modules_testdata_base_path + 'loom/sample1.loom', checkIfExists: false)
+                def loom_file2 = file(params.modules_testdata_base_path + 'loom/sample2.loom', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!loom_file1.exists()) {
+                    loom_file1 = file(params.modules_testdata_base_path + 'loom/test_sample1.loom', checkIfExists: false)
+                }
+                if (!loom_file2.exists()) {
+                    loom_file2 = file(params.modules_testdata_base_path + 'loom/test_sample2.loom', checkIfExists: false)
+                }
+                
+                // Create a list of loom files
+                def loom_files_list = [loom_file1, loom_file2]
+                
+                input[0] = loom_files_list                 // path loom_files (list)
+                input[1] = "combined_loom.loom"           // val output_filename
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("combines multiple loom files into a single file - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def loom_file1 = file(params.modules_testdata_base_path + 'loom/sample1.loom', checkIfExists: false)
+                def loom_file2 = file(params.modules_testdata_base_path + 'loom/sample2.loom', checkIfExists: false)
+                
+                def loom_files_list = [loom_file1, loom_file2]
+                
+                input[0] = loom_files_list                 // path loom_files (list)
+                input[1] = "combined_loom.loom"           // val output_filename
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("combines single loom file") {
+        when {
+            process {
+                """
+                def loom_file = file(params.modules_testdata_base_path + 'loom/sample1.loom', checkIfExists: false)
+                
+                if (!loom_file.exists()) {
+                    loom_file = file(params.modules_testdata_base_path + 'loom/test_sample1.loom', checkIfExists: false)
+                }
+                
+                input[0] = loom_file                       // path loom_files (single file)
+                input[1] = "output_loom.loom"             // val output_filename
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

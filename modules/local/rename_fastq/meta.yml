@@ -1,0 +1,46 @@
+name: rename_fastq
+description: Rename FASTQ files to conform to CellRanger naming conventions
+keywords:
+  - file renaming
+  - cellranger
+  - fastq
+  - preprocessing
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - reads:
+        type: file
+        description: |
+          List of input FastQ files of of any size for single-end and paired-end data,
+          respectively.
+        ontologies: []
+
+output:
+  renamed_reads:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "renamed_reads":
+          type: directory
+          description: Renamed FASTQ files conforming to CellRanger naming convention
+          pattern: "renamed_reads"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

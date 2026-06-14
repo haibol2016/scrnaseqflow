@@ -1,0 +1,6 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - r-seurat=5.0.1
+  - r-readr=2.1.4

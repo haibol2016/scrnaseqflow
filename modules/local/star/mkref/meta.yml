@@ -1,0 +1,73 @@
+name: star_mkref
+description: Generate STAR genome index for STARsolo-based single-cell RNA-seq analysis
+keywords:
+  - star
+  - genome index
+  - starsolo
+  - single cell
+  - alignment
+tools:
+  - star:
+      description: |
+        STAR (Spliced Transcripts Alignment to a Reference) is a universal RNA-seq aligner 
+        that uses a new algorithm based on the Suffix Array index. STARsolo is the single-cell 
+        mode of STAR for processing single-cell RNA-seq data.
+      homepage: https://github.com/alexdobin/STAR
+      documentation: https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf
+      licence: ["GPL-3.0-only"]
+      identifier: biotools:star
+
+input:
+  - fasta_file:
+      type: file
+      description: |
+        Input FASTA file containing the reference genome sequence
+      pattern: "*.fa"
+      ontologies: []
+  - gtf_file:
+      type: file
+      description: |
+        Input GTF file containing gene annotations (preferably CellRanger-processed)
+      pattern: "*.gtf"
+      ontologies: []
+  - genome_name:
+      type: string
+      description: |
+        Name for the STAR genome index directory
+      pattern: "^[a-zA-Z0-9_-]+$"
+      ontologies: []
+  - sjdb_overhang:
+      type: integer
+      description: |
+        Length of the genomic sequence around annotated junctions for splice junction database
+      minimum: 1
+      maximum: 200
+      ontologies: []
+  - genome_sa_index_nbases:
+      type: integer
+      description: |
+        Number of bases in the genome to be used for suffix array index
+      minimum: 1
+      maximum: 20
+      ontologies: []
+
+output:
+  star_index:
+    - "*":
+        type: directory
+        description: Directory containing the STAR genome index files
+        pattern: "*"
+        ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

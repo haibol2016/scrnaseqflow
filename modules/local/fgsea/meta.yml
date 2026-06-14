@@ -1,0 +1,88 @@
+name: fgsea GSEA
+description: Gene set enrichment analysis using fgsea and MSigDB gene sets via msigdbr
+keywords:
+  - single-cell
+  - pseudobulk
+  - differential-expression
+  - gsea
+  - fgsea
+  - msigdbr
+tools:
+  - fgsea:
+      description: Fast preranked gene set enrichment analysis
+      homepage: https://bioconductor.org/packages/fgsea
+      documentation: https://bioconductor.org/packages/release/bioc/html/fgsea.html
+      tool_dev_url: https://github.com/ctlab/fgsea
+      licence: ["GPL-3.0-or-later"]
+  - msigdbr:
+      description: MSigDB gene sets for multiple species
+      homepage: https://cran.r-project.org/package=msigdbr
+      documentation: https://cran.r-project.org/package=msigdbr
+      licence: ["Artistic-2.0"]
+input:
+  - meta:
+      type: map
+      description: Groovy Map with sample metadata (e.g. [ id:'sample' ])
+  - de_results:
+      type: file
+      description: Pseudobulk DE results (.csv/.tsv) containing gene and log2FC columns
+  - gene_col:
+      type: string
+      description: Column name for gene symbols in DE table
+  - l2fc_col:
+      type: string
+      description: Column name for log2 fold change in DE table
+  - pval_col:
+      type: string
+      description: Optional column name for p-value in DE table
+  - padj_col:
+      type: string
+      description: Optional column name for adjusted p-value in DE table
+  - species:
+      type: string
+      description: Species name for msigdbr (e.g. Homo sapiens)
+  - msig_category:
+      type: string
+      description: MSigDB category (H, C2, C5, etc.)
+  - msig_subcategory:
+      type: string
+      description: MSigDB subcategory (e.g. CP:KEGG, GO:BP). Use 'none' to skip.
+  - min_size:
+      type: integer
+      description: Minimum gene set size
+  - max_size:
+      type: integer
+      description: Maximum gene set size
+  - nperm:
+      type: integer
+      description: Number of permutations for fgsea
+  - top_k:
+      type: integer
+      description: Number of top pathways to plot
+  - output_format:
+      type: string
+      description: Output assets to write (results, plots, summary)
+output:
+  - gsea_results:
+      type: file
+      description: GSEA results table with NES, pval, padj
+      pattern: gsea_results.csv
+  - leading_edge:
+      type: file
+      description: Leading edge genes per pathway
+      pattern: leading_edge_genes.csv
+  - gsea_plots:
+      type: file
+      description: PDF with enrichment plots for top pathways
+      pattern: gsea_plots.pdf
+  - gsea_summary:
+      type: file
+      description: Text summary of GSEA run
+      pattern: gsea_summary.txt
+  - versions:
+      type: file
+      description: Software versions
+      pattern: versions.yml
+authors:
+  - "@nf-core"
+  - "@haiboliu"

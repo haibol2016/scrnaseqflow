@@ -1,0 +1,8 @@
+name: combine_loom
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - loompy=3.0.7
+  - python=3.9
+

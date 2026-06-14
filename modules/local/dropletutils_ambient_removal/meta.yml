@@ -1,0 +1,100 @@
+name: DropletUtils ambient RNA removal
+description: Remove ambient RNA contamination using DropletUtils package
+keywords:
+  - single-cell
+  - ambient-rna
+  - DropletUtils
+  - contamination-correction
+tools:
+  - DropletUtils:
+      description: R package for handling droplet-based single-cell RNA sequencing data, including ambient RNA removal
+      homepage: https://github.com/MarioniLab/DropletUtils
+      documentation: https://bioconductor.org/packages/DropletUtils
+      tool_dev_url: https://github.com/MarioniLab/DropletUtils
+      doi: 10.1371/journal.pcbi.1006581
+      licence: ["GPL-3.0-or-later"]
+input:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - matrix_dir:
+      type: directory
+      description: Directory containing quantification output matrices
+  - tool_type:
+      type: string
+      description: Quantification tool type (cellranger, starsolo, simpleaf, kallisto)
+  - method:
+      type: string
+      description: Method for ambient RNA estimation/removal (default, scaled, pvalue)
+  - by_cluster:
+      type: boolean
+      description: Estimate ambient RNA separately for each cluster
+  - clustering_column:
+      type: string
+      description: Column name in metadata containing cluster information (empty string for none)
+  - min_detections:
+      type: integer
+      description: Minimum number of detections required for a gene (0 for default)
+  - ambient_method:
+      type: string
+      description: Method for identifying ambient genes (default, pvalue)
+  - pval_threshold:
+      type: number
+      description: P-value threshold for ambient gene detection (0 for default)
+  - num_barcodes:
+      type: integer
+      description: Number of barcodes to use for ambient estimation (0 for default)
+  - num_features:
+      type: integer
+      description: Number of features to use for ambient estimation (0 for default)
+  - group_ambient:
+      type: string
+      description: Column name to group ambient estimation (empty string for none)
+  - round_to_int:
+      type: boolean
+      description: Round corrected counts to integers
+  - verbose:
+      type: boolean
+      description: Enable verbose output
+
+output:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - corrected_matrix:
+      type: directory
+      description: Directory containing DropletUtils-corrected Matrix Market format files
+      pattern: "*_dropletutils_corrected/"
+  - results_csv:
+      type: file
+      description: CSV file with DropletUtils results for all cells
+      pattern: "*_dropletutils_results.csv"
+  - summary_txt:
+      type: file
+      description: Text file with DropletUtils processing summary statistics
+      pattern: "*_dropletutils_summary.txt"
+  - plots_pdf:
+      type: file
+      description: PDF file with diagnostic plots
+      pattern: "*_dropletutils_plots.pdf"
+  - log_txt:
+      type: file
+      description: Log file with detailed processing information
+      pattern: "*_dropletutils_log.txt"
+  - seurat_object:
+      type: file
+      description: RDS file containing Seurat object with corrected counts
+      pattern: "*_seurat_object.rds"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+
+authors:
+  - "@nf-core"
+  - "@haiboliu"
+

@@ -1,0 +1,30 @@
+nextflow.enable.dsl = 2
+
+include { DROPLETUTILS_AMBIENT_REMOVAL } from '../main'
+
+workflow test_dropletutils_ambient_removal {
+    // Use nf-core test-datasets (scrnaseq branch)
+    def ch_test_samples = Channel.of([[id: 'S10', single_end: false]])
+    def ch_test_matrix  = Channel.fromPath("${params.modules_testdata_base_path}cellranger/filtered_matrix", checkIfExists: true)
+
+    DROPLETUTILS_AMBIENT_REMOVAL(
+        ch_test_samples,
+        ch_test_matrix,
+        'cellranger',     // tool_type
+        'default',        // method
+        false,            // by_cluster
+        'none',           // clustering_column
+        0,                // min_detections
+        'default',        // ambient_method
+        0.0,              // pval_threshold
+        0,                // num_barcodes
+        0,                // num_features
+        'none',           // group_ambient
+        true,             // round_to_int
+        true              // verbose
+    )
+
+    def out_dirs = DROPLETUTILS_AMBIENT_REMOVAL.out.filtered_matrix.collect()
+    assert out_dirs && out_dirs.size() >= 1
+}
+

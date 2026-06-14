@@ -1,0 +1,122 @@
+  // auto for auto-detection (default),
+   // threeprime for Single Cell 3′,
+   // fiveprime for Single Cell 5′,
+   // SC3Pv1 for Single Cell 3′ v1. NOTE: this mode cannot be auto-detected. It must be set explicitly with this option.
+   // SC3Pv2 for Single Cell 3′ v2,
+   // SC3Pv3 for Single Cell 3′ v3,
+   // SC3Pv3LT for Single Cell 3′ v3 LT,
+   // SC3Pv3HT for Single Cell 3′ v3 HT,
+   // SC3Pv4 for Single Cell 3′ v4,
+   // SC5P-PE for Single Cell 5′ paired-end (both R1 and R2 are used for alignment),
+   // SC5P-R2 for Single Cell 5′ R2-only (where only R2 is used for alignment).
+   // SC5P-PE-v3 for Single Cell 5′ paired-end v3 (both R1 and R2 are used for alignment),
+   // SC5P-R2-v3 for Single Cell 5′ R2-only v3 (where only R2 is used for alignment).
+   // SC-FB for Single Cell Antibody-only 3′ v2 or 5′.
+   // ARC-v1 for analyzing the GEX portion of multiome data. NOTE: this mode cannot be auto-detected.
+    
+    def chemistry_version = meta.containsKey('chemistry_version') ? meta.chemistry_version : 'auto'
+    switch (chemistry_version) {
+        case 'auto':
+            // auto-detect chemistry version
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 3' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC3Pv1':
+            // 3' v1 chemistry: 14bp CB + 10bp UMI = 24bp total
+            // Adapter after CB+UMI: GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT
+            trimming_params = [
+                r1_length: 24,
+                adapter_r1: 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT',  // 3' v1 adapter (after CB+UMI)
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC3Pv2':
+            // 3' v2 chemistry: 16bp CB + 10bp UMI = 26bp total
+            trimming_params = [
+                r1_length: 26,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 3' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC3Pv3':
+            // 3' v3 chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 3' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC3Pv3.1':
+        case 'SC3Pv3LT':
+        case 'SC3Pv3HT':
+            // 3' v3.1/Next GEM chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 3' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC3Pv4':
+            // 3' v4 chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 3' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC5Pv1':
+            // 5' v1 chemistry: 14bp CB + 10bp UMI = 24bp total
+            trimming_params = [
+                r1_length: 24,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 5' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC5Pv2':
+            // 5' v2 chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 5' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC5P-PE':
+        case 'SC5P-PE-v3':
+            // 5' paired-end chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 5' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SC5P-R2':
+        case 'SC5P-R2-v3':
+            // 5' R2-only chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // 5' adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'SCVDJv1':
+            // VDJ v1 chemistry: 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // VDJ adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        case 'ARC-v1':
+            // ARC v1 (multiome GEX): 16bp CB + 12bp UMI = 28bp total
+            trimming_params = [
+                r1_length: 28,
+                adapter_r1: 'CTACACGACGCTCTTCCGATCT',  // ARC adapter
+                adapter_r2: 'AAGCAGTGGTATCAACGCAGAGTACATGGG'  // TSO adapter
+            ]
+            break
+        default:
+            error "Unsupported CellRanger chemistry version: ${chemistry_version}. Supported versions: SC3Pv1, SC3Pv2, SC3Pv3, SC3Pv3.1, SC3Pv3LT, SC3Pv3HT, SC3Pv4, SC5Pv1, SC5Pv2, SC5P-PE, SC5P-PE-v3, SC5P-R2, SC5P-R2-v3, SCVDJv1, ARC-v1"
+    }

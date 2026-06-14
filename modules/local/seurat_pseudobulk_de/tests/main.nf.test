@@ -1,0 +1,145 @@
+nextflow_process {
+
+    name "Test Process SEURAT_PSEUDOBULK_DE"
+    script "../main.nf"
+    process "SEURAT_PSEUDOBULK_DE"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "pseudobulk"
+    tag "differential-expression"
+    tag "edgeR"
+
+    test("performs pseudobulk differential expression analysis with single contrast") {
+        when {
+            process {
+                """
+                // Input format: path seurat_object, val cluster_column, val condition_column,
+                // val min_cells_per_cluster, val min_cells_per_condition, val test_use,
+                // val logfc_threshold, val pval_threshold, val random_seed, val output_format,
+                // val use_sva, val contrasts
+                // The seurat_object should be a .rds file containing a Seurat object
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds                    // path seurat_object
+                input[1] = "seurat_clusters"                  // val cluster_column
+                input[2] = "group"                             // val condition_column
+                input[3] = 10                                  // val min_cells_per_cluster
+                input[4] = 5                                   // val min_cells_per_condition
+                input[5] = "qlf"                               // val test_use
+                input[6] = 0.25                                // val logfc_threshold
+                input[7] = 0.05                                // val pval_threshold
+                input[8] = 42                                  // val random_seed
+                input[9] = "de_results,plots,summary"         // val output_format
+                input[10] = true                               // val use_sva
+                input[11] = "condition1-condition2"            // val contrasts
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs pseudobulk differential expression analysis with single contrast - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = seurat_object_rds                    // path seurat_object
+                input[1] = "seurat_clusters"                  // val cluster_column
+                input[2] = "group"                             // val condition_column
+                input[3] = 10                                  // val min_cells_per_cluster
+                input[4] = 5                                   // val min_cells_per_condition
+                input[5] = "qlf"                               // val test_use
+                input[6] = 0.25                                // val logfc_threshold
+                input[7] = 0.05                                // val pval_threshold
+                input[8] = 42                                  // val random_seed
+                input[9] = "de_results,plots,summary"         // val output_format
+                input[10] = true                               // val use_sva
+                input[11] = "condition1-condition2"            // val contrasts
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs pseudobulk differential expression analysis with multiple contrasts") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds                    // path seurat_object
+                input[1] = "seurat_clusters"                  // val cluster_column
+                input[2] = "group"                             // val condition_column
+                input[3] = 10                                  // val min_cells_per_cluster
+                input[4] = 5                                   // val min_cells_per_condition
+                input[5] = "lrt"                                // val test_use (likelihood ratio test)
+                input[6] = 0.5                                  // val logfc_threshold
+                input[7] = 0.01                                 // val pval_threshold
+                input[8] = 123                                  // val random_seed
+                input[9] = "de_results,plots,summary"         // val output_format
+                input[10] = false                               // val use_sva (no SVA correction)
+                input[11] = "condition1-condition2,condition1-condition3"  // val contrasts (multiple)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs pseudobulk differential expression analysis with LRT test and SVA") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = seurat_object_rds                    // path seurat_object
+                input[1] = "seurat_clusters"                  // val cluster_column
+                input[2] = "group"                             // val condition_column
+                input[3] = 15                                  // val min_cells_per_cluster
+                input[4] = 8                                   // val min_cells_per_condition
+                input[5] = "lrt"                                // val test_use (likelihood ratio test)
+                input[6] = 0.25                                 // val logfc_threshold
+                input[7] = 0.05                                 // val pval_threshold
+                input[8] = 42                                   // val random_seed
+                input[9] = "de_results,plots,summary"         // val output_format
+                input[10] = true                                // val use_sva (with SVA correction)
+                input[11] = "condition1-condition2"              // val contrasts
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

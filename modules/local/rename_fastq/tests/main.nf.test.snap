@@ -1,0 +1,93 @@
+{
+    "renames single-end FASTQ files -stub": {
+        "content": [
+            {
+                "renamed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": true
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0",
+                            "SRR8599150_S1_L001_R2_001.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T22:20:48.808711"
+    },
+    "renames single-end FASTQ files": {
+        "content": [
+            {
+                "renamed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": true
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.fastq.gz:md5,3eaf5f63dec47145d9ca776daa1f6ced"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T22:20:43.695044"
+    },
+    "renames paired-end FASTQ files": {
+        "content": [
+            {
+                "renamed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": false
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.fastq.gz:md5,1f42f1b42a3da5480e36e5305dbd3442",
+                            "SRR8599150_S1_L001_R2_001.fastq.gz:md5,3eaf5f63dec47145d9ca776daa1f6ced"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-11T07:51:20.976353"
+    },
+    "renames paired-end FASTQ files -stub": {
+        "content": [
+            {
+                "renamed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": false
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0",
+                            "SRR8599150_S1_L001_R2_001.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T22:20:53.304419"
+    }
+}

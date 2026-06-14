@@ -1,0 +1,91 @@
+nextflow_process {
+
+    name "Test Process RENAME_FASTQ"
+    script "../main.nf"
+    process "RENAME_FASTQ"
+
+    test("renames paired-end FASTQ files") {
+
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
+
+                // Input format: tuple val(meta), path(reads)
+                input[0] = [
+                    [ id:'SRR8599150', single_end:false ],
+                    [ r1, r2 ]
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+
+    }
+
+    test("renames single-end FASTQ files") {
+
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                input[0] = [
+                    [ id:'SRR8599150', single_end:true ],
+                    [ r1 ]
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("renames single-end FASTQ files -stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                input[0] = [
+                    [ id:'SRR8599150', single_end:true ],
+                    [ r1 ]
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+    
+    test("renames paired-end FASTQ files -stub") {
+            options "-stub"
+            when {
+                process {
+                    """
+                    def r1 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R1_001.sub5000.fastq.gz")
+                    def r2 = file("${projectDir}/assets/testdata/kallisto/SRR8599150_S1_L001_R2_001.sub5000.fastq.gz")
+                    input[0] = [
+                        [ id:'SRR8599150', single_end:false ],
+                        [ r1, r2 ]
+                    ]
+                    """
+                }
+            }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }                   
+}

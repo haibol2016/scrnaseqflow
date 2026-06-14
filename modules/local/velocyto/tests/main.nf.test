@@ -1,0 +1,15 @@
+nextflow.enable.dsl=2
+
+include { VELOCYTO } from '../main'
+
+workflow test_velocyto {
+    bam_input = [
+        [ [id: 'test_sample', single_end: false], file('test_sample.bam') ]
+    ]
+    barcodes_input = [
+        [ [id: 'test_sample', single_end: false], file('barcodes.tsv') ]
+    ]
+    gtf_file = file('genes.gtf')
+
+    VELOCYTO ( bam_input, barcodes_input, gtf_file )
+}

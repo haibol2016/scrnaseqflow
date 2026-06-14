@@ -1,0 +1,90 @@
+nextflow_process {
+
+    name "Test Process SEURAT_SUBSET"
+    script "../main.nf"
+    process "SEURAT_SUBSET"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "subset"
+
+    test("subsets Seurat object to selected clusters") {
+        when {
+            process {
+                """
+                // Input format: tuple val(algorithm), path(seurat_object), val cluster_column, val clusters_to_subset
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    "4",                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "0,1"                   // val clusters_to_subset (comma-separated)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("subsets Seurat object to selected clusters - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = [
+                    "4",                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "0"                     // val clusters_to_subset (single cluster)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("subsets Seurat object to single cluster") {
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    "4",                    // val algorithm
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = "seurat_clusters"       // val cluster_column
+                input[2] = "0"                     // val clusters_to_subset (single cluster)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}
+

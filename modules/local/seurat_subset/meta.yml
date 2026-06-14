@@ -1,0 +1,40 @@
+name: Seurat subset
+description: Subset Seurat object to selected clusters and split by sample
+keywords:
+  - single-cell
+  - seurat
+  - subset
+  - filtering
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and clustering
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/pbmc3k_tutorial.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) with existing clustering
+  - cluster_column:
+      type: string
+      description: Name of the metadata column containing cluster assignments to subset
+  - clusters_to_subset:
+      type: string
+      description: Comma-separated list of cluster IDs to subset (e.g., "0,1,2" or "0")
+  - algorithm:
+      type: string
+      description: Clustering algorithm parameter
+output:
+  - subsubsetted_objects:
+      type: file
+      description: Subsetted Seurat objects split by sample (.rds files)
+      pattern: "subsubsetted_seurat_objects/*.rds"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"
+

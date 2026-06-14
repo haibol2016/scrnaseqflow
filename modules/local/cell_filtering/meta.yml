@@ -1,0 +1,74 @@
+name: emptyDrops cell filtering
+description: Filter cells using emptyDrops from DropletUtils package
+keywords:
+  - single-cell
+  - cell-filtering
+  - emptyDrops
+  - droplet-utils
+tools:
+  - emptyDrops:
+      description: R package for identifying empty droplets in single-cell RNA-seq data
+      homepage: https://bioconductor.org/packages/DropletUtils/
+      documentation: https://bioconductor.org/packages/release/bioc/html/DropletUtils.html
+      tool_dev_url: https://github.com/MarioniLab/DropletUtils
+      doi: 10.1038/s41587-019-0116-2
+      licence: ["GPL-3.0-or-later"]
+input:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - matrix_dir:
+      type: directory
+      description: Directory containing Matrix Market format files (matrix.mtx, barcodes.tsv, features.tsv)
+  - lower_threshold:
+      type: integer
+      description: Minimum total UMI count for a droplet to be tested
+  - fdr_threshold:
+      type: float
+      description: False discovery rate threshold for cell identification
+  - test_ambient:
+      type: boolean
+      description: Whether to test barcodes that are likely to be ambient RNA
+  - retain_barcodes:
+      type: string
+      description: Comma-separated list of barcode indices to retain regardless of significance
+  - output_format:
+      type: string
+      description: Output format (filtered, results, plots, summary, log)
+
+output:
+  - meta:
+      type: map
+      description: |
+        Groovy Map containing sample information
+        e.g. [ id:'test', single_end:false ]
+  - filtered_matrix:
+      type: directory
+      description: Directory containing filtered Matrix Market format files
+      pattern: "*_emptyDrops_filtered/"
+  - results_csv:
+      type: file
+      description: CSV file with emptyDrops results for all barcodes
+      pattern: "*_emptyDrops_results.csv"
+  - summary_txt:
+      type: file
+      description: Text file with filtering summary statistics
+      pattern: "*_emptyDrops_summary.txt"
+  - plots_pdf:
+      type: file
+      description: PDF file with diagnostic plots
+      pattern: "*_emptyDrops_plots.pdf"
+  - log_txt:
+      type: file
+      description: Log file with detailed processing information
+      pattern: "*_emptyDrops_log.txt"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+
+authors:
+  - "@nf-core"
+  - "@haiboliu"

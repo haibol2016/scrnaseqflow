@@ -1,0 +1,57 @@
+name: Seurat final clustering
+description: Perform final clustering using the best resolution from clustering analysis
+keywords:
+  - single-cell
+  - clustering
+  - seurat
+  - final-clustering
+  - best-resolution
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and clustering
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/pbmc3k_tutorial.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) from clustering analysis
+  - silhouette_scores:
+      type: file
+      description: Silhouette scores CSV file from clustering analysis
+  - clustering_method:
+      type: string
+      description: Clustering method used (leiden, louvain, slm, kmeans, hierarchical)
+  - reduction_name:
+      type: string
+      description: Name of the dimensional reduction to use for clustering
+  - npcs:
+      type: integer
+      description: Number of principal components to use
+  - algorithm:
+      type: string
+      description: Clustering algorithm parameter
+  - output_format:
+      type: string
+      description: Output format (final_clustered, plots, summary)
+output:
+  - final_clustered_object:
+      type: file
+      description: Final clustered Seurat object (.rds file)
+      pattern: "final_clustered_seurat_object.rds"
+  - final_clustering_plots:
+      type: file
+      description: Final clustering visualization plots
+      pattern: "final_clustering_plots.pdf"
+  - final_clustering_summary:
+      type: file
+      description: Final clustering summary report
+      pattern: "final_clustering_summary.txt"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"

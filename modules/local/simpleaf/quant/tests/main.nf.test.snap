@@ -1,0 +1,36 @@
+{
+    "quantifies paired-end FASTQ files with 10xv3 chemistry using cr-like resolution-stub": {
+        "content": [
+            {
+                "adata_obj": [
+                    
+                ],
+                "quant_dir": [
+                    
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T15:03:46.412801"
+    },
+    "quantifies paired-end FASTQ files with 10xv3 chemistry using cr-like resolution": {
+        "content": [
+            {
+                "adata_obj": [
+                    
+                ],
+                "quant_dir": [
+                    
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-14T15:10:47.839372"
+    }
+}

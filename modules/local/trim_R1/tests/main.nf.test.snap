@@ -1,0 +1,139 @@
+{
+    "trims R1 FASTQ file to 28 bp -stub": {
+        "content": [
+            {
+                "trimmed_R1_file": [
+                    [
+                        {
+                            "id": "SRR8599150"
+                        },
+                        "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-10T10:40:23.727828"
+    },
+    "trims single-end FASTQ file for auto-detection -stub": {
+        "content": [
+            {
+                "trimmed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150_SE",
+                            "single_end": true
+                        },
+                        "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,750144300e9f8238dec8dab53e7ac344"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T21:16:32.42727"
+    },
+    "trims R1 FASTQ file to 28 bp": {
+        "content": [
+            {
+                "trimmed_R1_file": [
+                    [
+                        {
+                            "id": "SRR8599150"
+                        },
+                        "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-10T10:40:18.46355"
+    },
+    "trims single-end FASTQ file for auto-detection": {
+        "content": [
+            {
+                "trimmed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150_SE",
+                            "single_end": true
+                        },
+                        "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,8931213de077e71be845b52bb1702941"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T20:43:50.111107"
+    },
+    "trims paired-end FASTQ file for auto-detection -stub": {
+        "content": [
+            {
+                "trimmed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": false
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0",
+                            "SRR8599150_S1_L001_R2_001.sub5000.fastq.gz:md5,d784fa8b6d98d27699781bd9a7cf19f0"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,750144300e9f8238dec8dab53e7ac344"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T21:16:37.890498"
+    },
+    "trims paired-end FASTQ files for SC3Pv3 chemistry": {
+        "content": [
+            {
+                "trimmed_reads": [
+                    [
+                        {
+                            "id": "SRR8599150",
+                            "single_end": false,
+                            "chemistry_version": "SC3Pv3"
+                        },
+                        [
+                            "SRR8599150_S1_L001_R1_001.sub5000.fastq.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "SRR8599150_S1_L001_R2_001.sub5000.fastq.gz:md5,1f42f1b42a3da5480e36e5305dbd3442"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,8931213de077e71be845b52bb1702941"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-07T21:08:22.070989"
+    }
+}

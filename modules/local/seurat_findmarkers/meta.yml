@@ -1,0 +1,80 @@
+name: Seurat find markers
+description: Find cluster markers using Seurat with wild type samples only
+keywords:
+  - single-cell
+  - markers
+  - seurat
+  - differential-expression
+  - wild-type
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis and marker identification
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/find_variable_genes.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) from clustering analysis
+  - cluster_column:
+      type: string
+      description: Name of the cluster column in metadata
+  - sample_column:
+      type: string
+      description: Name of the sample column in metadata
+  - wildtype_samples:
+      type: string
+      description: Comma-separated list of wild type sample names
+  - test_use:
+      type: string
+      description: Statistical test to use for marker identification
+  - min_pct:
+      type: number
+      description: Minimum percentage of cells expressing the gene
+  - logfc_threshold:
+      type: number
+      description: Minimum log fold change threshold
+  - only_pos:
+      type: boolean
+      description: Only return positive markers
+  - min_cells_group:
+      type: integer
+      description: Minimum number of cells per group
+  - max_cells_per_ident:
+      type: integer
+      description: Maximum number of cells per identity
+  - random_seed:
+      type: integer
+      description: Random seed for reproducibility
+  - output_format:
+      type: string
+      description: Output format (markers, plots, summary)
+output:
+  - cluster_markers:
+      type: file
+      description: All cluster markers CSV file
+      pattern: "cluster_markers.csv"
+  - cluster_markers_excel:
+      type: file
+      description: Excel workbook with cluster markers organized by cluster
+      pattern: "cluster_markers_by_cluster.xlsx"
+  - marker_plots:
+      type: file
+      description: Marker visualization plots
+      pattern: "marker_plots.pdf"
+  - markers_summary:
+      type: file
+      description: Markers summary report
+      pattern: "markers_summary.txt"
+  - top_markers:
+      type: file
+      description: Top markers per cluster CSV file
+      pattern: "top_markers_per_cluster.csv"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"

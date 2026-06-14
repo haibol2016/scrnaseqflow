@@ -1,0 +1,15 @@
+nextflow.enable.dsl=2
+
+include { SCVELO } from '../main'
+
+workflow test_scvelo {
+    loom_input = [
+        [ [id: 'test_sample', single_end: false], file('test_sample.loom') ]
+    ]
+    min_shared_counts = 20
+    n_top_genes = 2000
+    n_pcs = 30
+    n_neighbors = 30
+
+    SCVELO ( loom_input, min_shared_counts, n_top_genes, n_pcs, n_neighbors )
+}

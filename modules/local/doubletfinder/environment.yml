@@ -1,0 +1,12 @@
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - r-base =4.2
+  - r-seurat =5.0.1
+  - r-matrix =1.5.0
+  - r-ggplot2 =3.3.6
+  - r-dplyr =1.0.10
+  - r-readr =2.1.3
+  - r-remotes
+  - r-doubletfinder

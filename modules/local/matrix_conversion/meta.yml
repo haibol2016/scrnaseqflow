@@ -1,0 +1,123 @@
+name: matrix_conversion
+description: Convert Matrix Market format quantification outputs to h5ad and other formats compatible with scanpy
+keywords:
+  - matrix conversion
+  - scanpy
+  - anndata
+  - h5ad
+  - single cell
+  - quantification
+tools:
+  - scanpy:
+      description: |
+        Scanpy is a scalable toolkit for analyzing single-cell gene expression data built
+        on top of AnnData. It includes preprocessing, visualization, clustering, trajectory
+        inference and differential expression testing.
+      homepage: https://scanpy.readthedocs.io/
+      documentation: https://scanpy.readthedocs.io/en/stable/
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:scanpy
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - matrix_dir:
+        type: file
+        description: |
+          Directory containing Matrix Market format files (matrix.mtx, barcodes.tsv, features.tsv)
+        pattern: "*"
+        ontologies: []
+  - output_format:
+      type: string
+      description: |
+        Output formats to generate (h5ad, csv, tsv, loom)
+      pattern: "^(h5ad|csv|tsv|loom)(,(h5ad|csv|tsv|loom))*$"
+      ontologies: []
+  - add_gene_symbols:
+      type: boolean
+      description: |
+        Whether to add gene symbols to the AnnData object
+      ontologies: []
+  - add_cell_metadata:
+      type: boolean
+      description: |
+        Whether to add basic cell metadata (n_genes_by_counts, total_counts, pct_counts_mt)
+      ontologies: []
+  - sparse_format:
+      type: boolean
+      description: |
+        Whether to use sparse matrix format for memory efficiency
+      ontologies: []
+
+output:
+  h5ad_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.h5ad":
+          type: file
+          description: AnnData object in h5ad format
+          pattern: "*_converted.h5ad"
+          ontologies: []
+  csv_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.csv":
+          type: file
+          description: Expression matrix in CSV format
+          pattern: "*_converted.csv"
+          ontologies: []
+  tsv_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Expression matrix in TSV format
+          pattern: "*_converted.tsv"
+          ontologies: []
+  loom_file:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.loom":
+          type: file
+          description: Expression matrix in Loom format
+          pattern: "*_converted.loom"
+          ontologies: []
+  conversion_log:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.txt":
+          type: file
+          description: Conversion log file with details
+          pattern: "*_conversion_log.txt"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

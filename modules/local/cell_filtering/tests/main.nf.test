@@ -1,0 +1,87 @@
+nextflow_process {
+
+    name "Test Process EMPTYDROPS_FILTER"
+    script "../main.nf"
+    process "EMPTYDROPS_FILTER"
+
+    tag "modules"
+    tag "modules_local"
+    tag "cell_filtering"
+    tag "emptydrops"
+    tag "dropletutils"
+
+    test("filters cells using emptyDrops") {
+        when {
+            process {
+                """
+                // Input format: tuple val(meta), path(matrix_dir), val lower_threshold, 
+                // val fdr_threshold, val retain_barcodes
+                // The matrix_dir should be a directory containing Matrix Market format files
+                // (matrix.mtx, barcodes.tsv, features.tsv) - can be compressed (.gz)
+                def matrix_dir = file(params.modules_testdata_base_path + 'cellranger/unfiltered_matrix', checkIfExists: false)
+                                
+                input[0] = [
+                    [ id:'S10', single_end: false ],
+                    matrix_dir
+                ]
+                input[1] = 100        // val lower_threshold
+                input[2] = 0.01      // val fdr_threshold
+                input[3] = 1000      // val retain_barcodes
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("filters cells using emptyDrops - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def matrix_dir = file(params.modules_testdata_base_path + 'cellranger/unfiltered_matrix', checkIfExists: false)
+                
+                input[0] = [
+                    [ id:'S10', single_end: false ],
+                    matrix_dir
+                ]
+                input[1] = 100        // val lower_threshold
+                input[2] = 0.01      // val fdr_threshold
+                input[3] = 1000      // val retain_barcodes
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("filters cells with different thresholds") {
+        when {
+            process {
+                """
+                def matrix_dir = file(params.modules_testdata_base_path + 'cellranger/unfiltered_matrix', checkIfExists: false)
+                               
+                input[0] = [
+                    [ id:'test_sample', single_end: false ],
+                    matrix_dir
+                ]
+                input[1] = 50         // val lower_threshold (lower value)
+                input[2] = 0.05       // val fdr_threshold (higher FDR)
+                input[3] = 500       // val retain_barcodes (lower threshold)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

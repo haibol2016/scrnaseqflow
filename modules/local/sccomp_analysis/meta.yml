@@ -1,0 +1,61 @@
+name: sccomp analysis
+description: Perform exploratory analysis of cluster-wise and sample-wise cell composition, and differential cell composition analysis using sccomp
+keywords:
+  - single-cell
+  - sccomp
+  - differential-composition
+  - cell-composition
+  - clustering
+  - seurat
+tools:
+  - Seurat:
+      description: R package for single-cell RNA-seq analysis
+      homepage: https://satijalab.org/seurat/
+      documentation: https://satijalab.org/seurat/articles/pbmc3k_tutorial.html
+      tool_dev_url: https://github.com/satijalab/seurat
+      doi: 10.1016/j.cell.2019.05.031
+      licence: ["MIT"]
+  - sccomp:
+      description: R package for differential composition and variability analysis
+      homepage: https://bioconductor.org/packages/sccomp/
+      documentation: https://bioconductor.org/packages/release/bioc/html/sccomp.html
+      tool_dev_url: https://github.com/stemangiola/sccomp
+      licence: ["MIT"]
+input:
+  - seurat_object:
+      type: file
+      description: Seurat object file (.rds) with clustering and sample information
+  - cluster_column:
+      type: string
+      description: Name of the metadata column containing cluster assignments
+  - condition_column:
+      type: string
+      description: Name of the metadata column containing condition/group information (optional for sccomp)
+output:
+  - cluster_wise_composition:
+      type: file
+      description: CSV file with cluster-wise cell composition per sample
+      pattern: "cluster_wise_composition.csv"
+  - sample_wise_composition:
+      type: file
+      description: CSV file with sample-wise cell composition per cluster
+      pattern: "sample_wise_composition.csv"
+  - composition_plots:
+      type: file
+      description: PDF file with exploratory composition plots
+      pattern: "cell_composition_plots.pdf"
+  - sccomp_results:
+      type: file
+      description: CSV file with sccomp differential composition analysis results
+      pattern: "sccomp_results.csv"
+  - sccomp_plots:
+      type: file
+      description: PDF file with sccomp visualization plots
+      pattern: "sccomp_plots.pdf"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
+authors:
+  - "@haiboliu"
+

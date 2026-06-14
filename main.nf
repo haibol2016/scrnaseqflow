@@ -1,9 +1,9 @@
 #!/usr/bin/env nextflow
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    nf-core/scrnaseqflow
+    scrnaseqflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Github : https://github.com/nf-core/scrnaseqflow
+    Github : https://github.com/scrnaseqflow
     Website: https://nf-co.re/scrnaseqflow
     Slack  : https://nfcore.slack.com/channels/scrnaseqflow
 ----------------------------------------------------------------------------------------

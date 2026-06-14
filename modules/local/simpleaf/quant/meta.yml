@@ -1,0 +1,248 @@
+name: simpleaf_quant
+description: Quantify single-cell RNA-seq data using Simpleaf
+keywords:
+  - simpleaf
+  - alevin-fry
+  - quantification
+  - single cell
+  - gene expression
+tools:
+  - simpleaf:
+      description: |
+        Simpleaf is a modern, fast, and user-friendly tool for single-cell RNA-seq analysis.
+        It provides an easy-to-use interface for alevin-fry functionality, including
+        gene expression quantification with improved accuracy and speed.
+      homepage: https://github.com/COMBINE-lab/simpleaf
+      documentation: https://github.com/COMBINE-lab/simpleaf
+      licence: ["BSD-3-Clause"]
+      identifier: biotools:simpleaf
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test', single_end:false ]
+    - fastq_files:
+        type: file
+        description: |
+          List of FASTQ files (R1 and R2 for paired-end, R1 only for single-end)
+          Files should be renamed to CellRanger format
+        pattern: "*_S1_L001_R*_001.fastq.gz"
+        ontologies: []
+  - simpleaf_index:
+      type: file
+      description: |
+        Path to Simpleaf genome index directory
+      pattern: "*"
+      ontologies: []
+  - t2g_map:
+      type: file
+      description: |
+        Transcript-to-gene mapping file (TSV format)
+      pattern: "*.tsv"
+      ontologies: []
+  - chemistry:
+      type: string
+      description: |
+        Library preparation chemistry (10xv1, 10xv2, 10xv3, etc.)
+      pattern: "^10xv[123]$|^SC[35]Pv[123](\\.1)?$"
+      ontologies: []
+  - resolution:
+      type: string
+      description: |
+        UMI resolution strategy (cr-like, cr-like-em, alevin, alevin-em)
+      pattern: "^(cr-like|cr-like-em|alevin|alevin-em)$"
+      ontologies: []
+  - threads:
+      type: integer
+      description: |
+        Number of threads to use for quantification
+      minimum: 1
+      maximum: 64
+      ontologies: []
+  - include_introns:
+      type: boolean
+      description: |
+        Whether to include intronic reads in quantification for nascent RNA analysis
+      ontologies: []
+
+output:
+  adata_obj:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.h5ad":
+          type: file
+          description: AnnData object with quantification results
+          pattern: "*/quants.h5ad"
+          ontologies: []
+  quant_dir:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Quantification results directory
+          pattern: "*/quants"
+          ontologies: []
+  alevin_dir:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Alevin quantification directory
+          pattern: "*/quants/alevin"
+          ontologies: []
+  cell_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Cell barcodes file
+          pattern: "*/quants/alevin/cell_barcodes.tsv"
+          ontologies: []
+  quant_json:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.json":
+          type: file
+          description: Quantification metadata JSON file
+          pattern: "*/quants/alevin/quant.json"
+          ontologies: []
+  rad_info:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.h5":
+          type: file
+          description: RAD information HDF5 file
+          pattern: "*/quants/alevin/rad_info.h5"
+          ontologies: []
+  run_info:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.json":
+          type: file
+          description: Run information JSON file
+          pattern: "*/quants/alevin/run_info.json"
+          ontologies: []
+  feature_dump:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.txt":
+          type: file
+          description: Feature dump text file
+          pattern: "*/quants/alevin/featureDump.txt"
+          ontologies: []
+  metrics_summary:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.json":
+          type: file
+          description: Metrics summary JSON file
+          pattern: "*/quants/alevin/metrics_summary.json"
+          ontologies: []
+  spliced_counts:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Spliced counts directory for RNA velocity analysis
+          pattern: "*/quants/alevin/spliced"
+          ontologies: []
+  unspliced_counts:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Unspliced counts directory for RNA velocity analysis
+          pattern: "*/quants/alevin/unspliced"
+          ontologies: []
+  ambiguous_counts:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*":
+          type: directory
+          description: Ambiguous counts directory for RNA velocity analysis
+          pattern: "*/quants/alevin/ambiguous"
+          ontologies: []
+  spliced_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Spliced counts barcodes file
+          pattern: "*/quants/alevin/spliced/barcodes.tsv"
+          ontologies: []
+  unspliced_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Unspliced counts barcodes file
+          pattern: "*/quants/alevin/unspliced/barcodes.tsv"
+          ontologies: []
+  ambiguous_barcodes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test', single_end:false ]
+      - "*.tsv":
+          type: file
+          description: Ambiguous counts barcodes file
+          pattern: "*/quants/alevin/ambiguous/barcodes.tsv"
+          ontologies: []
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
+
+authors:
+  - "@haiboliu"
+
+maintainers:
+  - "@haiboliu"

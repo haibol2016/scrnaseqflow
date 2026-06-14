@@ -1,0 +1,7 @@
+name: kallisto_quant
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - kallisto=0.51.1
+  - bustools=0.45.1

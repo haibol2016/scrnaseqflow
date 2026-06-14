@@ -1,0 +1,20 @@
+nextflow.enable.dsl = 2
+
+include { SEURAT_INTEGRATION } from '../main'
+
+workflow test_seurat_integration {
+    // Create test Seurat objects directory
+    Channel
+        .fromPath('test_data/seurat_objects')
+        .set { ch_test_seurat_objects }
+
+    SEURAT_INTEGRATION (
+        ch_test_seurat_objects,
+        "fpca",           // integration_method
+        "log",            // normalization_method
+        2000,             // nfeatures
+        30,               // npcs
+        "integrated",     // reduction_name
+        "integrated,plots,metrics,summary"  // output_format
+    )
+}

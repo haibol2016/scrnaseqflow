@@ -1,0 +1,67 @@
+{
+    "creates STAR reference index -stub": {
+        "content": [
+            {
+                "star_index": [
+                    [
+                        {
+                            "id": "GRCh38.chr21"
+                        },
+                        [
+                            "Genome:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "GenomeParameters.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "Log.out:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "SA:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "SAindex:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "chrLength.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "chrName.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "chrNameLength.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "chrStart.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-11T12:55:11.926765"
+    },
+    "creates STAR reference index": {
+        "content": [
+            {
+                "star_index": [
+                    [
+                        {
+                            "id": "GRCh38.chr21"
+                        },
+                        [
+                            "Genome:md5,23c799ca6feedfe67b3acbb51b5f6947",
+                            "Log.out:md5,801473a91888d1956a64fa121b969fe4",
+                            "SA:md5,6c92e8fb95eca4b137b2a6d6ce36b355",
+                            "SAindex:md5,7c41cab46ec942a80383b0fbab26d66b",
+                            "chrLength.txt:md5,c81f40f27e72606d7d07097c1d56a5b5",
+                            "chrName.txt:md5,5ae68a67b70976ee95342a7451cb5af1",
+                            "chrNameLength.txt:md5,b190587cae0531f3cf25552d8aa674db",
+                            "chrStart.txt:md5,8d3291e6bcdbe9902fbd7c887494173f",
+                            "exonGeTrInfo.tab:md5,72d4dd88d25e3c5b0bb72b12b4ac99a8",
+                            "exonInfo.tab:md5,0d560290fab688b7268d88d5494bf9fe",
+                            "geneInfo.tab:md5,8b608537307443ffaee4927d2b428805",
+                            "genomeParameters.txt:md5,fbce5952b2a280ec2a6811e81bb4fea5",
+                            "sjdbInfo.txt:md5,85139350464014a87e947080b1b14c2e",
+                            "sjdbList.fromGTF.out.tab:md5,8760c33e966dad0b39f440301ebbdee4",
+                            "sjdbList.out.tab:md5,9e4f991abbbfeb3935a2bb21b9e258f1",
+                            "transcriptInfo.tab:md5,0c3a5adb49d15e5feff81db8e29f2e36"
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
+        },
+        "timestamp": "2025-11-11T13:26:40.795186"
+    }
+}

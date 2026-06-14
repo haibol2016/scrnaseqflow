@@ -1,0 +1,105 @@
+nextflow_process {
+
+    name "Test Process FGSEA"
+    script "../main.nf"
+    process "FGSEA"
+
+    tag "modules"
+    tag "modules_local"
+    tag "fgsea"
+    tag "gsea"
+    tag "gene-set-enrichment"
+    tag "pathway-analysis"
+
+    test("performs gene set enrichment analysis with Excel input") {
+        when {
+            process {
+                """
+                // Input format: tuple val(meta), path(de_results), val species, val gene_col,
+                // val l2fc_col, val min_size, val max_size, val top_n
+                // The de_results should be an .xlsx file containing DE results in multiple sheets
+                def de_results_xlsx = file(params.modules_testdata_base_path + 'fgsea/de_results.xlsx', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!de_results_xlsx.exists()) {
+                    de_results_xlsx = file(params.modules_testdata_base_path + 'fgsea/test_de_results.xlsx', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    [id: 'PB1'],                    // val meta
+                    de_results_xlsx                 // path de_results
+                ]
+                input[1] = "Homo sapiens"           // val species
+                input[2] = "gene"                   // val gene_col
+                input[3] = "log2FC"                // val l2fc_col
+                input[4] = 15                       // val min_size
+                input[5] = 500                       // val max_size
+                input[6] = 10                       // val top_n
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs gene set enrichment analysis with Excel input - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def de_results_xlsx = file(params.modules_testdata_base_path + 'fgsea/de_results.xlsx', checkIfExists: false)
+                
+                input[0] = [
+                    [id: 'PB1'],                    // val meta
+                    de_results_xlsx                 // path de_results
+                ]
+                input[1] = "Homo sapiens"           // val species
+                input[2] = "gene"                   // val gene_col
+                input[3] = "log2FC"                // val l2fc_col
+                input[4] = 15                       // val min_size
+                input[5] = 500                       // val max_size
+                input[6] = 10                       // val top_n
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs gene set enrichment analysis with different parameters") {
+        when {
+            process {
+                """
+                def de_results_xlsx = file(params.modules_testdata_base_path + 'fgsea/de_results.xlsx', checkIfExists: false)
+                
+                if (!de_results_xlsx.exists()) {
+                    de_results_xlsx = file(params.modules_testdata_base_path + 'fgsea/test_de_results.xlsx', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    [id: 'PB2'],                    // val meta
+                    de_results_xlsx                 // path de_results
+                ]
+                input[1] = "Mus musculus"           // val species
+                input[2] = "gene_id"               // val gene_col
+                input[3] = "logFC"                  // val l2fc_col
+                input[4] = 10                       // val min_size
+                input[5] = 1000                     // val max_size
+                input[6] = 5                        // val top_n
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}

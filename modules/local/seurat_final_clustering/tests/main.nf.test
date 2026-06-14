@@ -1,0 +1,62 @@
+nextflow_process {
+
+    name "Test Process SEURAT_FINAL_CLUSTERING"
+    script "../main.nf"
+    process "SEURAT_FINAL_CLUSTERING"
+
+    tag "modules"
+    tag "modules_local"
+    tag "seurat"
+    tag "clustering"
+    tag "final_clustering"
+
+    test("performs final clustering with specified algorithm and resolution") {
+        when {
+            process {
+                """
+                // Input format: tuple val(algorithm), path(seurat_object), val(resolution)
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                // If test data doesn't exist, try alternative paths
+                if (!seurat_object_rds.exists()) {
+                    seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/test_seurat_object.rds', checkIfExists: false)
+                }
+                
+                input[0] = [
+                    "4",                    // val algorithm (4 = Leiden)
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = 0.5              // val resolution
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+    test("performs final clustering with specified algorithm and resolution - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                def seurat_object_rds = file(params.modules_testdata_base_path + 'seurat/seurat_object.rds', checkIfExists: false)
+                
+                input[0] = [
+                    "4",                    // val algorithm (4 = Leiden)
+                    seurat_object_rds       // path seurat_object
+                ]
+                input[1] = 0.5              // val resolution
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(sanitizeOutput(process.out)).match()
+        }
+    }
+
+}
